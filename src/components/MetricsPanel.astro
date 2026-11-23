@@ -45,10 +45,12 @@ interface Metrics {
     ged?: { mean: number; std: number };
     grakel?: { mean: number; std: number };
     shannon?: { mean: number; std: number };
-    shannonActive?: number;
-    shannonAll?: number;
-    shannonActiveStd?: number;
-    shannonAllStd?: number;
+    shannonEnumAll?: number;
+    shannonEnumAllStd?: number;
+    shannonEnumActive?: number;
+    shannonEnumActiveStd?: number;
+    shannonBool?: number;
+    shannonBoolStd?: number;
   };
   judge?: {
     successRate: number;
@@ -421,23 +423,33 @@ const judgeElapsedSeconds = undefined; // Temporarily hide elapsed time
                 </td>
               </tr>
             )}
-            {div.shannonActive !== undefined && (
+            {div.shannonEnumAll !== undefined && (
               <tr>
-                <td>Shannon (Active)</td>
-                <td style={getColor(div.shannonActive, 1, 0)}>
-                  {formatDecimal(div.shannonActive)}
-                  {div.shannonActiveStd !== undefined &&
-                    ` ± ${formatDecimal(div.shannonActiveStd)}`}
+                <td>Shannon Enums (All)</td>
+                <td style={getColor(div.shannonEnumAll, 1, 0)}>
+                  {formatDecimal(div.shannonEnumAll)}
+                  {div.shannonEnumAllStd !== undefined &&
+                    ` ± ${formatDecimal(div.shannonEnumAllStd)}`}
                 </td>
               </tr>
             )}
-            {div.shannonAll !== undefined && (
+            {div.shannonEnumActive !== undefined && (
               <tr>
-                <td>Shannon (All)</td>
-                <td style={getColor(div.shannonAll, 1, 0)}>
-                  {formatDecimal(div.shannonAll)}
-                  {div.shannonAllStd !== undefined &&
-                    ` ± ${formatDecimal(div.shannonAllStd)}`}
+                <td>Shannon Enums (Active)</td>
+                <td style={getColor(div.shannonEnumActive, 1, 0)}>
+                  {formatDecimal(div.shannonEnumActive)}
+                  {div.shannonEnumActiveStd !== undefined &&
+                    ` ± ${formatDecimal(div.shannonEnumActiveStd)}`}
+                </td>
+              </tr>
+            )}
+            {div.shannonBool !== undefined && (
+              <tr>
+                <td>Shannon Booleans</td>
+                <td style={getColor(div.shannonBool, 1, 0)}>
+                  {formatDecimal(div.shannonBool)}
+                  {div.shannonBoolStd !== undefined &&
+                    ` ± ${formatDecimal(div.shannonBoolStd)}`}
                 </td>
               </tr>
             )}

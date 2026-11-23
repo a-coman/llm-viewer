@@ -42,6 +42,7 @@ import type {
   ShannonModeData,
   ShannonCoTCategoryEntry,
   ShannonSpecificEntry,
+  ShannonKind,
   JudgeFileRoot,
   JudgeModeData,
   SimpleJudgeGeneration,
@@ -544,57 +545,49 @@ function getAttemptPrompts(attempts: Attempt[] = []): string[] {
     .filter((prompt) => prompt.trim().length > 0);
 }
 
-function getShannonMeanFromSpecific(
-  specific: ShannonSpecificEntry[] | undefined,
-): {
-  active?: number;
-  all?: number;
-  activeStd?: number;
-  allStd?: number;
-} {
-  if (!specific || specific.length === 0) {
+type ShannonDiversityFields = Pick<
+  DiversityMetrics,
+  | "shannonEnumAll"
+  | "shannonEnumAllStd"
+  | "shannonEnumActive"
+  | "shannonEnumActiveStd"
+  | "shannonBool"
+  | "shannonBoolStd"
+>;
+
+// Population mean and standard deviation of the finite values
+function meanStd(values: (number | undefined)[]): { mean?: number; std?: number } {
+  const finite = values.filter(
+    (value): value is number => typeof value === "number" && Number.isFinite(value),
+  );
+  if (finite.length === 0) {
     return {};
   }
+  const mean = finite.reduce((acc, value) => acc + value, 0) / finite.length;
+  const std = Math.sqrt(
+    finite.reduce((acc, value) => acc + (value - mean) ** 2, 0) / finite.length,
+  );
+  return { mean, std };
+}
 
-  const activeValues = specific
-    .map((entry) => entry.shannon?.eveness_active_groups)
-    .filter(
-      (value): value is number =>
-        typeof value === "number" && Number.isFinite(value),
-    );
-  const allValues = specific
-    .map((entry) => entry.shannon?.eveness_all_groups)
-    .filter(
-      (value): value is number =>
-        typeof value === "number" && Number.isFinite(value),
-    );
-
-  const active =
-    activeValues.length > 0
-      ? activeValues.reduce((acc, value) => acc + value, 0) /
-        activeValues.length
-      : undefined;
-  const all =
-    allValues.length > 0
-      ? allValues.reduce((acc, value) => acc + value, 0) / allValues.length
-      : undefined;
-
-  const activeStd =
-    active !== undefined && activeValues.length > 0
-      ? Math.sqrt(
-          activeValues.reduce((acc, value) => acc + (value - active) ** 2, 0) /
-            activeValues.length,
-        )
-      : undefined;
-  const allStd =
-    all !== undefined && allValues.length > 0
-      ? Math.sqrt(
-          allValues.reduce((acc, value) => acc + (value - all) ** 2, 0) /
-            allValues.length,
-        )
-      : undefined;
-
-  return { active, all, activeStd, allStd };
+// Shannon evenness averaged over the attributes of an instance or experiment,
+// separately for enumerations and Booleans (whose two scores coincide)
+function getShannonMeanFromSpecific(
+  specific: ShannonSpecificEntry[] | undefined,
+): ShannonDiversityFields {
+  const ofKind = (kind: ShannonKind) =>
+    (specific ?? []).filter((entry) => (entry.kind ?? "enum") === kind);
+  const enumAll = meanStd(ofKind("enum").map((e) => e.shannon?.eveness_all_groups));
+  const enumActive = meanStd(ofKind("enum").map((e) => e.shannon?.eveness_active_groups));
+  const bool = meanStd(ofKind("bool").map((e) => e.shannon?.eveness_all_groups));
+  return {
+    shannonEnumAll: enumAll.mean,
+    shannonEnumAllStd: enumAll.std,
+    shannonEnumActive: enumActive.mean,
+    shannonEnumActiveStd: enumActive.std,
+    shannonBool: bool.mean,
+    shannonBoolStd: bool.std,
+  };
 }
 
 function findShannonExperiment<T extends { experiment_id: string }>(
@@ -842,10 +835,7 @@ function processSimpleMode(ctx: ProcessCtx): ModelData["simple"] | null {
           coverage: getCoverageMetrics(covGen),
           diversity: {
             ...rawDifferenceToDisplay(diffGen?.difference),
-            shannonActive: commonStats.shannonSummary.active,
-            shannonAll: commonStats.shannonSummary.all,
-            shannonActiveStd: commonStats.shannonSummary.activeStd,
-            shannonAllStd: commonStats.shannonSummary.allStd,
+            ...commonStats.shannonSummary,
           },
           price: {
             price: calculatePrice(
@@ -902,10 +892,7 @@ function processSimpleMode(ctx: ProcessCtx): ModelData["simple"] | null {
               std: grakelExpData.grakel.std ?? 0,
             }
           : modeGrakel?.grakel,
-      shannonActive: shannonSummary.active,
-      shannonAll: shannonSummary.all,
-      shannonActiveStd: shannonSummary.activeStd,
-      shannonAllStd: shannonSummary.allStd,
+      ...shannonSummary,
     },
     judge: getJudgeResultWithStats(
       judgeExp?.realism || modeJudge?.realism,
@@ -1028,10 +1015,7 @@ function processCotMode(ctx: ProcessCtx): ModelData["cot"] | null {
         coverage: getCoverageMetrics(covCat),
         diversity: {
           ...rawDifferenceToDisplay(diffCat?.difference),
-          shannonActive: shannonCatSummary.active,
-          shannonAll: shannonCatSummary.all,
-          shannonActiveStd: shannonCatSummary.activeStd,
-          shannonAllStd: shannonCatSummary.allStd,
+          ...shannonCatSummary,
         },
         code: lastAttempt?.response || "",
         pdfUrl: `data/dataset/${datasetExperimentDir}/${modeDir}/${domainFolder}/${timestampDir}/gen${gen.id}/${catLog.name}.pdf`,
@@ -1098,10 +1082,7 @@ function processCotMode(ctx: ProcessCtx): ModelData["cot"] | null {
         coverage: getCoverageMetrics(covGen),
         diversity: {
           ...rawDifferenceToDisplay(diffGen?.difference),
-          shannonActive: commonStats.shannonSummary.active,
-          shannonAll: commonStats.shannonSummary.all,
-          shannonActiveStd: commonStats.shannonSummary.activeStd,
-          shannonAllStd: commonStats.shannonSummary.allStd,
+          ...commonStats.shannonSummary,
         },
       },
       judge: judgeResponse,
@@ -1144,10 +1125,7 @@ function processCotMode(ctx: ProcessCtx): ModelData["cot"] | null {
               std: grakelExpData.grakel.std ?? 0,
             }
           : modeGrakel?.grakel,
-      shannonActive: shannonSummary.active,
-      shannonAll: shannonSummary.all,
-      shannonActiveStd: shannonSummary.activeStd,
-      shannonAllStd: shannonSummary.allStd,
+      ...shannonSummary,
     },
     judge: getJudgeResultWithStats(
       judgeExp?.realism || modeJudge?.realism,
@@ -1279,8 +1257,8 @@ export function getDashboardData(experimentId?: string): DashboardData {
     const gedData = cachedGed?.[mode]?.ged;
     const grakelData = cachedGrakel?.[mode]?.grakel;
     const shannonData = cachedShannon?.[mode]?.shannon;
-    const shannonActiveSummary = shannonData?.eveness_active_groups;
-    const shannonAllSummary = shannonData?.eveness_all_groups;
+    const shannonEnum = shannonData?.enum;
+    const shannonBool = shannonData?.bool;
     const judgeData = cachedJudge?.[mode];
 
     const experiments = logs?.experiments || [];
@@ -1311,10 +1289,12 @@ export function getDashboardData(experimentId?: string): DashboardData {
         ...rawDifferenceToDisplay(differenceData?.difference),
         ged: gedData,
         grakel: grakelData,
-        shannonActive: shannonActiveSummary?.mean,
-        shannonAll: shannonAllSummary?.mean,
-        shannonActiveStd: shannonActiveSummary?.std,
-        shannonAllStd: shannonAllSummary?.std,
+        shannonEnumAll: shannonEnum?.eveness_all_groups.mean,
+        shannonEnumAllStd: shannonEnum?.eveness_all_groups.std,
+        shannonEnumActive: shannonEnum?.eveness_active_groups.mean,
+        shannonEnumActiveStd: shannonEnum?.eveness_active_groups.std,
+        shannonBool: shannonBool?.eveness_all_groups.mean,
+        shannonBoolStd: shannonBool?.eveness_all_groups.std,
       },
       judge: getJudgeResultWithStats(
         judgeData?.realism,
@@ -1352,7 +1332,10 @@ export function getDashboardData(experimentId?: string): DashboardData {
         calcRate(totals.coverage.coverage.attributes),
         calcRate(totals.coverage.coverage.relationships),
       ]) * 100;
-    const shannonScore = (totals.diversity.shannonAll ?? 0) * 100;
+    const shannonKinds = [totals.diversity.shannonEnumAll, totals.diversity.shannonBool].filter(
+      (value): value is number => value !== undefined,
+    );
+    const shannonScore = (shannonKinds.length > 0 ? average(shannonKinds) : 0) * 100;
     const structuralDiversityScore =
       (totals.diversity.ged?.mean ?? 0) * 100;
     const attributeDiversityScore =

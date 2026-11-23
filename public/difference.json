@@ -12620,7 +12620,7 @@
         "difference": {
           "numeric": 0.9809,
           "string_equals": 0.9998,
-          "string_lv": 0.9061
+          "string_lv": 0.9
         },
         "number_experiments": 10,
         "experiments": [
@@ -13472,8 +13472,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9973,
-                  "string_lv": 0.9093
+                  "string_equals": 0.9976,
+                  "string_lv": 0.9132
                 }
               },
               {
@@ -13481,8 +13481,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9961,
-                  "string_lv": 0.888
+                  "string_equals": 0.9965,
+                  "string_lv": 0.8934
                 }
               },
               {
@@ -13490,8 +13490,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9973,
-                  "string_lv": 0.8857
+                  "string_equals": 0.9976,
+                  "string_lv": 0.891
                 }
               },
               {
@@ -13499,8 +13499,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9934,
-                  "string_lv": 0.8968
+                  "string_equals": 0.9942,
+                  "string_lv": 0.9025
                 }
               },
               {
@@ -13508,8 +13508,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9917,
-                  "string_lv": 0.8961
+                  "string_equals": 0.993,
+                  "string_lv": 0.9019
                 }
               },
               {
@@ -13517,8 +13517,8 @@
                 "attempt_id": "3",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9952,
-                  "string_lv": 0.894
+                  "string_equals": 0.9959,
+                  "string_lv": 0.8996
                 }
               },
               {
@@ -13526,8 +13526,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9947,
-                  "string_lv": 0.9034
+                  "string_equals": 0.9952,
+                  "string_lv": 0.9063
                 }
               },
               {
@@ -13535,8 +13535,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9901,
-                  "string_lv": 0.8953
+                  "string_equals": 0.9913,
+                  "string_lv": 0.9005
                 }
               },
               {
@@ -13544,8 +13544,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9903,
-                  "string_lv": 0.8922
+                  "string_equals": 0.9915,
+                  "string_lv": 0.8967
                 }
               },
               {
@@ -13553,8 +13553,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9959,
-                  "string_lv": 0.8833
+                  "string_equals": 0.9965,
+                  "string_lv": 0.89
                 }
               },
               {
@@ -13562,8 +13562,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9966,
-                  "string_lv": 0.9024
+                  "string_equals": 0.9971,
+                  "string_lv": 0.9065
                 }
               },
               {
@@ -13571,8 +13571,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9939,
-                  "string_lv": 0.8954
+                  "string_equals": 0.9949,
+                  "string_lv": 0.9008
                 }
               },
               {
@@ -13580,8 +13580,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9908,
-                  "string_lv": 0.8967
+                  "string_equals": 0.9919,
+                  "string_lv": 0.9017
                 }
               },
               {
@@ -13589,8 +13589,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9928,
-                  "string_lv": 0.8999
+                  "string_equals": 0.9935,
+                  "string_lv": 0.9033
                 }
               },
               {
@@ -13598,8 +13598,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9912,
-                  "string_lv": 0.914
+                  "string_equals": 0.9929,
+                  "string_lv": 0.9171
                 }
               },
               {
@@ -13607,8 +13607,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9942,
-                  "string_lv": 0.905
+                  "string_equals": 0.9949,
+                  "string_lv": 0.91
                 }
               },
               {
@@ -13616,8 +13616,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9935,
-                  "string_lv": 0.9038
+                  "string_equals": 0.9944,
+                  "string_lv": 0.9072
                 }
               },
               {
@@ -13625,8 +13625,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9976,
-                  "string_lv": 0.8946
+                  "string_equals": 0.998,
+                  "string_lv": 0.8994
                 }
               },
               {
@@ -13634,8 +13634,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9934,
-                  "string_lv": 0.9022
+                  "string_equals": 0.9944,
+                  "string_lv": 0.9088
                 }
               },
               {
@@ -13643,8 +13643,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9886,
-                  "string_lv": 0.8919
+                  "string_equals": 0.9902,
+                  "string_lv": 0.8983
                 }
               },
               {
@@ -13652,8 +13652,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9946,
-                  "string_lv": 0.8888
+                  "string_equals": 0.9952,
+                  "string_lv": 0.8952
                 }
               },
               {
@@ -13661,8 +13661,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9941,
-                  "string_lv": 0.9111
+                  "string_equals": 0.9949,
+                  "string_lv": 0.9148
                 }
               },
               {
@@ -13670,8 +13670,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9909,
-                  "string_lv": 0.8866
+                  "string_equals": 0.9918,
+                  "string_lv": 0.8927
                 }
               },
               {
@@ -13679,8 +13679,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9955,
-                  "string_lv": 0.8936
+                  "string_equals": 0.9961,
+                  "string_lv": 0.9009
                 }
               },
               {
@@ -13688,8 +13688,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9934,
-                  "string_lv": 0.896
+                  "string_equals": 0.9943,
+                  "string_lv": 0.9016
                 }
               },
               {
@@ -13697,8 +13697,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9991,
-                  "string_lv": 0.8997
+                  "string_equals": 0.9993,
+                  "string_lv": 0.904
                 }
               },
               {
@@ -13706,8 +13706,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9911,
-                  "string_lv": 0.8966
+                  "string_equals": 0.9923,
+                  "string_lv": 0.9014
                 }
               },
               {
@@ -13715,8 +13715,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9948,
-                  "string_lv": 0.901
+                  "string_equals": 0.9955,
+                  "string_lv": 0.9062
                 }
               },
               {
@@ -13724,8 +13724,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9906,
-                  "string_lv": 0.8958
+                  "string_equals": 0.9915,
+                  "string_lv": 0.8999
                 }
               },
               {
@@ -13733,15 +13733,15 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9946,
-                  "string_lv": 0.9006
+                  "string_equals": 0.9952,
+                  "string_lv": 0.9037
                 }
               }
             ],
             "difference": {
               "numeric": null,
-              "string_equals": 0.9974,
-              "string_lv": 0.9057
+              "string_equals": 0.9977,
+              "string_lv": 0.9089
             }
           },
           {
@@ -13752,8 +13752,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8722
+                  "string_equals": 0.998,
+                  "string_lv": 0.8127
                 }
               },
               {
@@ -13761,8 +13761,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8702
+                  "string_equals": 0.9697,
+                  "string_lv": 0.7463
                 }
               },
               {
@@ -13770,8 +13770,8 @@
                 "attempt_id": "2",
                 "difference": {
                   "numeric": 0.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8603
+                  "string_equals": 0.9455,
+                  "string_lv": 0.8713
                 }
               },
               {
@@ -13780,7 +13780,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.7889
+                  "string_lv": 0.8315
                 }
               },
               {
@@ -13789,7 +13789,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.75
+                  "string_lv": 0.733
                 }
               },
               {
@@ -13798,7 +13798,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.8735
+                  "string_lv": 0.85
                 }
               },
               {
@@ -13806,8 +13806,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8665
+                  "string_equals": 0.9917,
+                  "string_lv": 0.8002
                 }
               },
               {
@@ -13816,7 +13816,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.7805
+                  "string_lv": 0.7163
                 }
               },
               {
@@ -13825,7 +13825,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.8457
+                  "string_lv": 0.7832
                 }
               },
               {
@@ -13834,7 +13834,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.7935
+                  "string_lv": 0.7746
                 }
               },
               {
@@ -13842,8 +13842,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8097
+                  "string_equals": 0.978,
+                  "string_lv": 0.7835
                 }
               },
               {
@@ -13852,7 +13852,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.7863
+                  "string_lv": 0.7658
                 }
               },
               {
@@ -13860,8 +13860,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9333,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8556
+                  "string_equals": 0.9591,
+                  "string_lv": 0.8022
                 }
               },
               {
@@ -13870,7 +13870,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.8136
+                  "string_lv": 0.7724
                 }
               },
               {
@@ -13878,8 +13878,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9818,
-                  "string_equals": 1.0,
-                  "string_lv": 0.833
+                  "string_equals": 0.9631,
+                  "string_lv": 0.7554
                 }
               },
               {
@@ -13888,7 +13888,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.6891
+                  "string_lv": 0.7385
                 }
               },
               {
@@ -13896,8 +13896,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8472
+                  "string_equals": 0.9789,
+                  "string_lv": 0.7835
                 }
               },
               {
@@ -13905,8 +13905,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.8909,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8406
+                  "string_equals": 0.9373,
+                  "string_lv": 0.7428
                 }
               },
               {
@@ -13914,8 +13914,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8417
+                  "string_equals": 0.9687,
+                  "string_lv": 0.7807
                 }
               },
               {
@@ -13923,8 +13923,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9643,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8825
+                  "string_equals": 0.9767,
+                  "string_lv": 0.8128
                 }
               },
               {
@@ -13932,8 +13932,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.5055,
-                  "string_equals": 1.0,
-                  "string_lv": 0.6893
+                  "string_equals": 0.9982,
+                  "string_lv": 0.7349
                 }
               },
               {
@@ -13941,8 +13941,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8245
+                  "string_equals": 0.987,
+                  "string_lv": 0.7693
                 }
               },
               {
@@ -13950,8 +13950,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9167,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8538
+                  "string_equals": 0.9433,
+                  "string_lv": 0.8073
                 }
               },
               {
@@ -13959,8 +13959,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8172
+                  "string_equals": 0.9474,
+                  "string_lv": 0.774
                 }
               },
               {
@@ -13968,8 +13968,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9722,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8196
+                  "string_equals": 0.971,
+                  "string_lv": 0.7627
                 }
               },
               {
@@ -13977,8 +13977,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9778,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8142
+                  "string_equals": 0.98,
+                  "string_lv": 0.7307
                 }
               },
               {
@@ -13986,8 +13986,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9524,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8558
+                  "string_equals": 0.9143,
+                  "string_lv": 0.7924
                 }
               },
               {
@@ -13995,8 +13995,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9818,
-                  "string_equals": 1.0,
-                  "string_lv": 0.7896
+                  "string_equals": 0.9658,
+                  "string_lv": 0.7386
                 }
               },
               {
@@ -14004,8 +14004,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.7527
+                  "string_equals": 0.9842,
+                  "string_lv": 0.7545
                 }
               },
               {
@@ -14013,15 +14013,15 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 1.0,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8614
+                  "string_equals": 0.9697,
+                  "string_lv": 0.8081
                 }
               }
             ],
             "difference": {
               "numeric": 0.9938,
-              "string_equals": 0.9999,
-              "string_lv": 0.8583
+              "string_equals": 0.9988,
+              "string_lv": 0.7968
             }
           },
           {
@@ -14032,8 +14032,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9795,
-                  "string_equals": 0.9979,
-                  "string_lv": 0.8721
+                  "string_equals": 0.9984,
+                  "string_lv": 0.8844
                 }
               },
               {
@@ -14041,8 +14041,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9855,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8607
+                  "string_equals": 0.9992,
+                  "string_lv": 0.8844
                 }
               },
               {
@@ -14050,8 +14050,8 @@
                 "attempt_id": "2",
                 "difference": {
                   "numeric": 0.9806,
-                  "string_equals": 0.9992,
-                  "string_lv": 0.8595
+                  "string_equals": 0.9996,
+                  "string_lv": 0.8825
                 }
               },
               {
@@ -14059,8 +14059,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9921,
-                  "string_equals": 0.9984,
-                  "string_lv": 0.8568
+                  "string_equals": 0.9991,
+                  "string_lv": 0.8793
                 }
               },
               {
@@ -14069,7 +14069,7 @@
                 "difference": {
                   "numeric": 0.9895,
                   "string_equals": 0.9993,
-                  "string_lv": 0.8665
+                  "string_lv": 0.8923
                 }
               },
               {
@@ -14077,8 +14077,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9828,
-                  "string_equals": 0.9993,
-                  "string_lv": 0.8651
+                  "string_equals": 0.9997,
+                  "string_lv": 0.8793
                 }
               },
               {
@@ -14086,8 +14086,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9844,
-                  "string_equals": 0.9988,
-                  "string_lv": 0.8602
+                  "string_equals": 0.9991,
+                  "string_lv": 0.88
                 }
               },
               {
@@ -14095,8 +14095,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9844,
-                  "string_equals": 0.9989,
-                  "string_lv": 0.8584
+                  "string_equals": 0.9992,
+                  "string_lv": 0.8745
                 }
               },
               {
@@ -14105,7 +14105,7 @@
                 "difference": {
                   "numeric": 0.9839,
                   "string_equals": 1.0,
-                  "string_lv": 0.8605
+                  "string_lv": 0.886
                 }
               },
               {
@@ -14113,8 +14113,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9779,
-                  "string_equals": 0.9989,
-                  "string_lv": 0.8624
+                  "string_equals": 0.9991,
+                  "string_lv": 0.8821
                 }
               },
               {
@@ -14122,8 +14122,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9801,
-                  "string_equals": 0.9987,
-                  "string_lv": 0.8588
+                  "string_equals": 0.999,
+                  "string_lv": 0.8817
                 }
               },
               {
@@ -14131,8 +14131,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.964,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8595
+                  "string_equals": 0.9997,
+                  "string_lv": 0.8877
                 }
               },
               {
@@ -14140,8 +14140,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9914,
-                  "string_equals": 0.9991,
-                  "string_lv": 0.8557
+                  "string_equals": 0.9992,
+                  "string_lv": 0.8832
                 }
               },
               {
@@ -14149,8 +14149,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9875,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8662
+                  "string_equals": 0.9996,
+                  "string_lv": 0.8864
                 }
               },
               {
@@ -14159,7 +14159,7 @@
                 "difference": {
                   "numeric": 0.9746,
                   "string_equals": 1.0,
-                  "string_lv": 0.8607
+                  "string_lv": 0.8768
                 }
               },
               {
@@ -14167,8 +14167,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9877,
-                  "string_equals": 0.999,
-                  "string_lv": 0.8592
+                  "string_equals": 0.9995,
+                  "string_lv": 0.8831
                 }
               },
               {
@@ -14177,7 +14177,7 @@
                 "difference": {
                   "numeric": 0.975,
                   "string_equals": 0.9995,
-                  "string_lv": 0.8588
+                  "string_lv": 0.8827
                 }
               },
               {
@@ -14185,8 +14185,8 @@
                 "attempt_id": "2",
                 "difference": {
                   "numeric": 0.9778,
-                  "string_equals": 0.9991,
-                  "string_lv": 0.8701
+                  "string_equals": 0.9992,
+                  "string_lv": 0.888
                 }
               },
               {
@@ -14194,8 +14194,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9857,
-                  "string_equals": 0.999,
-                  "string_lv": 0.8701
+                  "string_equals": 0.9991,
+                  "string_lv": 0.8886
                 }
               },
               {
@@ -14203,8 +14203,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.983,
-                  "string_equals": 0.9987,
-                  "string_lv": 0.8602
+                  "string_equals": 0.9984,
+                  "string_lv": 0.8792
                 }
               },
               {
@@ -14212,8 +14212,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9905,
-                  "string_equals": 0.9982,
-                  "string_lv": 0.8624
+                  "string_equals": 0.9991,
+                  "string_lv": 0.8883
                 }
               },
               {
@@ -14221,8 +14221,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9829,
-                  "string_equals": 0.9989,
-                  "string_lv": 0.8624
+                  "string_equals": 0.9992,
+                  "string_lv": 0.8824
                 }
               },
               {
@@ -14230,8 +14230,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9882,
-                  "string_equals": 0.9985,
-                  "string_lv": 0.8549
+                  "string_equals": 0.9989,
+                  "string_lv": 0.8866
                 }
               },
               {
@@ -14239,8 +14239,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9867,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8711
+                  "string_equals": 0.9991,
+                  "string_lv": 0.8894
                 }
               },
               {
@@ -14248,8 +14248,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9794,
-                  "string_equals": 0.998,
-                  "string_lv": 0.8638
+                  "string_equals": 0.9987,
+                  "string_lv": 0.8876
                 }
               },
               {
@@ -14257,8 +14257,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9882,
-                  "string_equals": 0.9993,
-                  "string_lv": 0.8594
+                  "string_equals": 0.9987,
+                  "string_lv": 0.8812
                 }
               },
               {
@@ -14267,7 +14267,7 @@
                 "difference": {
                   "numeric": 0.9724,
                   "string_equals": 0.9991,
-                  "string_lv": 0.8558
+                  "string_lv": 0.8776
                 }
               },
               {
@@ -14276,7 +14276,7 @@
                 "difference": {
                   "numeric": 0.9832,
                   "string_equals": 0.9992,
-                  "string_lv": 0.866
+                  "string_lv": 0.8897
                 }
               },
               {
@@ -14285,7 +14285,7 @@
                 "difference": {
                   "numeric": 0.9829,
                   "string_equals": 1.0,
-                  "string_lv": 0.867
+                  "string_lv": 0.8864
                 }
               },
               {
@@ -14293,15 +14293,15 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9767,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8638
+                  "string_equals": 0.9994,
+                  "string_lv": 0.8863
                 }
               }
             ],
             "difference": {
               "numeric": 0.9809,
-              "string_equals": 0.9997,
-              "string_lv": 0.8704
+              "string_equals": 0.9998,
+              "string_lv": 0.8857
             }
           },
           {
@@ -14313,7 +14313,7 @@
                 "difference": {
                   "numeric": 0.9971,
                   "string_equals": 1.0,
-                  "string_lv": 0.8589
+                  "string_lv": 0.7878
                 }
               },
               {
@@ -14322,7 +14322,7 @@
                 "difference": {
                   "numeric": 0.98,
                   "string_equals": 1.0,
-                  "string_lv": 0.8577
+                  "string_lv": 0.7944
                 }
               },
               {
@@ -14331,7 +14331,7 @@
                 "difference": {
                   "numeric": 0.993,
                   "string_equals": 1.0,
-                  "string_lv": 0.8628
+                  "string_lv": 0.8077
                 }
               },
               {
@@ -14340,7 +14340,7 @@
                 "difference": {
                   "numeric": 0.9763,
                   "string_equals": 1.0,
-                  "string_lv": 0.8589
+                  "string_lv": 0.811
                 }
               },
               {
@@ -14349,7 +14349,7 @@
                 "difference": {
                   "numeric": 0.9983,
                   "string_equals": 1.0,
-                  "string_lv": 0.8558
+                  "string_lv": 0.8171
                 }
               },
               {
@@ -14358,7 +14358,7 @@
                 "difference": {
                   "numeric": 0.9932,
                   "string_equals": 1.0,
-                  "string_lv": 0.8515
+                  "string_lv": 0.7779
                 }
               },
               {
@@ -14367,7 +14367,7 @@
                 "difference": {
                   "numeric": 0.9952,
                   "string_equals": 1.0,
-                  "string_lv": 0.8375
+                  "string_lv": 0.7752
                 }
               },
               {
@@ -14376,7 +14376,7 @@
                 "difference": {
                   "numeric": 0.9884,
                   "string_equals": 1.0,
-                  "string_lv": 0.8626
+                  "string_lv": 0.8018
                 }
               },
               {
@@ -14385,7 +14385,7 @@
                 "difference": {
                   "numeric": 0.9935,
                   "string_equals": 1.0,
-                  "string_lv": 0.8498
+                  "string_lv": 0.815
                 }
               },
               {
@@ -14393,8 +14393,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9963,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8638
+                  "string_equals": 0.9981,
+                  "string_lv": 0.7846
                 }
               },
               {
@@ -14403,7 +14403,7 @@
                 "difference": {
                   "numeric": 0.994,
                   "string_equals": 1.0,
-                  "string_lv": 0.8674
+                  "string_lv": 0.8128
                 }
               },
               {
@@ -14412,7 +14412,7 @@
                 "difference": {
                   "numeric": 0.9861,
                   "string_equals": 1.0,
-                  "string_lv": 0.8536
+                  "string_lv": 0.8031
                 }
               },
               {
@@ -14421,7 +14421,7 @@
                 "difference": {
                   "numeric": 0.9861,
                   "string_equals": 1.0,
-                  "string_lv": 0.8603
+                  "string_lv": 0.7917
                 }
               },
               {
@@ -14430,7 +14430,7 @@
                 "difference": {
                   "numeric": 0.9744,
                   "string_equals": 1.0,
-                  "string_lv": 0.8562
+                  "string_lv": 0.7924
                 }
               },
               {
@@ -14438,8 +14438,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9861,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8677
+                  "string_equals": 0.9984,
+                  "string_lv": 0.7859
                 }
               },
               {
@@ -14448,7 +14448,7 @@
                 "difference": {
                   "numeric": 0.9952,
                   "string_equals": 1.0,
-                  "string_lv": 0.8354
+                  "string_lv": 0.7855
                 }
               },
               {
@@ -14456,8 +14456,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9891,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8563
+                  "string_equals": 0.9987,
+                  "string_lv": 0.7627
                 }
               },
               {
@@ -14465,8 +14465,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9947,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8404
+                  "string_equals": 0.9985,
+                  "string_lv": 0.7729
                 }
               },
               {
@@ -14475,7 +14475,7 @@
                 "difference": {
                   "numeric": 0.994,
                   "string_equals": 1.0,
-                  "string_lv": 0.8714
+                  "string_lv": 0.8055
                 }
               },
               {
@@ -14484,7 +14484,7 @@
                 "difference": {
                   "numeric": 0.9865,
                   "string_equals": 1.0,
-                  "string_lv": 0.8421
+                  "string_lv": 0.773
                 }
               },
               {
@@ -14493,7 +14493,7 @@
                 "difference": {
                   "numeric": 0.9905,
                   "string_equals": 1.0,
-                  "string_lv": 0.8635
+                  "string_lv": 0.8005
                 }
               },
               {
@@ -14502,7 +14502,7 @@
                 "difference": {
                   "numeric": 0.9927,
                   "string_equals": 1.0,
-                  "string_lv": 0.8599
+                  "string_lv": 0.7861
                 }
               },
               {
@@ -14511,7 +14511,7 @@
                 "difference": {
                   "numeric": 0.9872,
                   "string_equals": 1.0,
-                  "string_lv": 0.864
+                  "string_lv": 0.7908
                 }
               },
               {
@@ -14520,7 +14520,7 @@
                 "difference": {
                   "numeric": 0.9826,
                   "string_equals": 1.0,
-                  "string_lv": 0.8374
+                  "string_lv": 0.7744
                 }
               },
               {
@@ -14529,7 +14529,7 @@
                 "difference": {
                   "numeric": 0.9884,
                   "string_equals": 1.0,
-                  "string_lv": 0.8677
+                  "string_lv": 0.7977
                 }
               },
               {
@@ -14538,7 +14538,7 @@
                 "difference": {
                   "numeric": 0.9889,
                   "string_equals": 1.0,
-                  "string_lv": 0.8526
+                  "string_lv": 0.787
                 }
               },
               {
@@ -14547,7 +14547,7 @@
                 "difference": {
                   "numeric": 0.9797,
                   "string_equals": 1.0,
-                  "string_lv": 0.8524
+                  "string_lv": 0.7768
                 }
               },
               {
@@ -14556,7 +14556,7 @@
                 "difference": {
                   "numeric": 0.9826,
                   "string_equals": 1.0,
-                  "string_lv": 0.8662
+                  "string_lv": 0.7953
                 }
               },
               {
@@ -14564,8 +14564,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9866,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8614
+                  "string_equals": 0.9981,
+                  "string_lv": 0.7707
                 }
               },
               {
@@ -14574,14 +14574,14 @@
                 "difference": {
                   "numeric": 0.9763,
                   "string_equals": 1.0,
-                  "string_lv": 0.859
+                  "string_lv": 0.8199
                 }
               }
             ],
             "difference": {
               "numeric": 0.9843,
-              "string_equals": 1.0,
-              "string_lv": 0.8554
+              "string_equals": 0.9977,
+              "string_lv": 0.7853
             }
           },
           {
@@ -15152,8 +15152,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.7778,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8574
+                  "string_equals": 0.9917,
+                  "string_lv": 0.8688
                 }
               },
               {
@@ -15161,8 +15161,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9524,
-                  "string_equals": 0.9524,
-                  "string_lv": 0.7767
+                  "string_equals": 0.9722,
+                  "string_lv": 0.8559
                 }
               },
               {
@@ -15170,8 +15170,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9848,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.84
+                  "string_equals": 0.9917,
+                  "string_lv": 0.8575
                 }
               },
               {
@@ -15179,8 +15179,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9333,
-                  "string_equals": 0.9722,
-                  "string_lv": 0.8331
+                  "string_equals": 0.9848,
+                  "string_lv": 0.8709
                 }
               },
               {
@@ -15188,8 +15188,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9545,
-                  "string_equals": 0.9333,
-                  "string_lv": 0.7495
+                  "string_equals": 0.9524,
+                  "string_lv": 0.8211
                 }
               },
               {
@@ -15197,8 +15197,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9872,
-                  "string_equals": 0.9643,
-                  "string_lv": 0.8357
+                  "string_equals": 0.9778,
+                  "string_lv": 0.88
                 }
               },
               {
@@ -15207,7 +15207,7 @@
                 "difference": {
                   "numeric": 0.9643,
                   "string_equals": 1.0,
-                  "string_lv": 0.845
+                  "string_lv": 0.8836
                 }
               },
               {
@@ -15215,8 +15215,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9359,
-                  "string_equals": 0.9545,
-                  "string_lv": 0.7966
+                  "string_equals": 0.975,
+                  "string_lv": 0.8498
                 }
               },
               {
@@ -15224,8 +15224,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9455,
-                  "string_equals": 0.9778,
-                  "string_lv": 0.8155
+                  "string_equals": 0.9848,
+                  "string_lv": 0.8606
                 }
               },
               {
@@ -15233,8 +15233,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9341,
-                  "string_equals": 0.9273,
-                  "string_lv": 0.8162
+                  "string_equals": 0.9619,
+                  "string_lv": 0.859
                 }
               },
               {
@@ -15242,8 +15242,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9121,
-                  "string_equals": 0.989,
-                  "string_lv": 0.8338
+                  "string_equals": 0.9942,
+                  "string_lv": 0.8648
                 }
               },
               {
@@ -15251,8 +15251,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9455,
-                  "string_equals": 0.8571,
-                  "string_lv": 0.7708
+                  "string_equals": 0.9333,
+                  "string_lv": 0.853
                 }
               },
               {
@@ -15260,8 +15260,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9706,
-                  "string_equals": 0.9833,
-                  "string_lv": 0.856
+                  "string_equals": 0.9869,
+                  "string_lv": 0.8825
                 }
               },
               {
@@ -15269,8 +15269,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9556,
-                  "string_equals": 0.9848,
-                  "string_lv": 0.8314
+                  "string_equals": 0.9917,
+                  "string_lv": 0.8723
                 }
               },
               {
@@ -15278,8 +15278,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9848,
-                  "string_equals": 0.9643,
-                  "string_lv": 0.8573
+                  "string_equals": 0.9722,
+                  "string_lv": 0.889
                 }
               },
               {
@@ -15287,8 +15287,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.956,
-                  "string_equals": 0.9636,
-                  "string_lv": 0.8093
+                  "string_equals": 0.9744,
+                  "string_lv": 0.8552
                 }
               },
               {
@@ -15296,8 +15296,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9818,
-                  "string_equals": 0.9872,
-                  "string_lv": 0.8229
+                  "string_equals": 0.9905,
+                  "string_lv": 0.8608
                 }
               },
               {
@@ -15306,7 +15306,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.8295
+                  "string_lv": 0.8105
                 }
               },
               {
@@ -15314,8 +15314,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9273,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8321
+                  "string_equals": 0.9872,
+                  "string_lv": 0.8726
                 }
               },
               {
@@ -15324,7 +15324,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.854
+                  "string_lv": 0.8953
                 }
               },
               {
@@ -15333,7 +15333,7 @@
                 "difference": {
                   "numeric": 1.0,
                   "string_equals": 1.0,
-                  "string_lv": 0.853
+                  "string_lv": 0.8587
                 }
               },
               {
@@ -15341,8 +15341,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9872,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8405
+                  "string_equals": 0.9872,
+                  "string_lv": 0.8765
                 }
               },
               {
@@ -15351,7 +15351,7 @@
                 "difference": {
                   "numeric": 0.9848,
                   "string_equals": 1.0,
-                  "string_lv": 0.8396
+                  "string_lv": 0.8631
                 }
               },
               {
@@ -15368,8 +15368,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9722,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8365
+                  "string_equals": 0.989,
+                  "string_lv": 0.8792
                 }
               },
               {
@@ -15377,8 +15377,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9273,
-                  "string_equals": 0.9722,
-                  "string_lv": 0.8375
+                  "string_equals": 0.9848,
+                  "string_lv": 0.8765
                 }
               },
               {
@@ -15386,8 +15386,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9778,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8253
+                  "string_equals": 0.989,
+                  "string_lv": 0.8679
                 }
               },
               {
@@ -15395,8 +15395,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9545,
-                  "string_equals": 0.9818,
-                  "string_lv": 0.8271
+                  "string_equals": 0.9905,
+                  "string_lv": 0.8647
                 }
               },
               {
@@ -15404,8 +15404,8 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9556,
-                  "string_equals": 0.9722,
-                  "string_lv": 0.8207
+                  "string_equals": 0.9848,
+                  "string_lv": 0.8613
                 }
               },
               {
@@ -15413,15 +15413,15 @@
                 "attempt_id": "1",
                 "difference": {
                   "numeric": 0.9667,
-                  "string_equals": 0.9905,
-                  "string_lv": 0.8272
+                  "string_equals": 0.9926,
+                  "string_lv": 0.86
                 }
               }
             ],
             "difference": {
               "numeric": 0.9382,
-              "string_equals": 0.9993,
-              "string_lv": 0.8406
+              "string_equals": 0.9996,
+              "string_lv": 0.8785
             }
           }
         ]
@@ -15429,8 +15429,8 @@
       "cot": {
         "difference": {
           "numeric": 0.9742,
-          "string_equals": 0.9998,
-          "string_lv": 0.9051
+          "string_equals": 0.9997,
+          "string_lv": 0.8967
         },
         "number_experiments": 10,
         "experiments": [
@@ -16464,8 +16464,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9987,
-                      "string_lv": 0.9056
+                      "string_equals": 0.999,
+                      "string_lv": 0.91
                     },
                     "attempt_id": "2"
                   },
@@ -16474,7 +16474,7 @@
                     "difference": {
                       "numeric": null,
                       "string_equals": 1.0,
-                      "string_lv": 0.9306
+                      "string_lv": 0.9361
                     },
                     "attempt_id": "2"
                   },
@@ -16482,8 +16482,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9814,
-                      "string_lv": 0.8814
+                      "string_equals": 0.9834,
+                      "string_lv": 0.8877
                     },
                     "attempt_id": "3"
                   },
@@ -16491,8 +16491,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9959,
-                      "string_lv": 0.8949
+                      "string_equals": 0.9966,
+                      "string_lv": 0.901
                     },
                     "attempt_id": "2"
                   },
@@ -16508,8 +16508,8 @@
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9978,
-                  "string_lv": 0.9099
+                  "string_equals": 0.998,
+                  "string_lv": 0.9138
                 }
               },
               {
@@ -16519,8 +16519,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9971,
-                      "string_lv": 0.9012
+                      "string_equals": 0.9977,
+                      "string_lv": 0.9061
                     },
                     "attempt_id": "3"
                   },
@@ -16528,8 +16528,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9819,
-                      "string_lv": 0.9322
+                      "string_equals": 0.9841,
+                      "string_lv": 0.9356
                     },
                     "attempt_id": "2"
                   },
@@ -16537,8 +16537,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9899,
-                      "string_lv": 0.9006
+                      "string_equals": 0.9915,
+                      "string_lv": 0.9095
                     },
                     "attempt_id": "3"
                   },
@@ -16546,8 +16546,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9969,
-                      "string_lv": 0.8966
+                      "string_equals": 0.9974,
+                      "string_lv": 0.9052
                     },
                     "attempt_id": "2"
                   },
@@ -16563,8 +16563,8 @@
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9973,
-                  "string_lv": 0.9132
+                  "string_equals": 0.9977,
+                  "string_lv": 0.9176
                 }
               },
               {
@@ -16574,8 +16574,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9983,
-                      "string_lv": 0.9018
+                      "string_equals": 0.9977,
+                      "string_lv": 0.9064
                     },
                     "attempt_id": "2"
                   },
@@ -16583,8 +16583,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9898,
-                      "string_lv": 0.9302
+                      "string_equals": 0.9924,
+                      "string_lv": 0.9378
                     },
                     "attempt_id": "2"
                   },
@@ -16592,8 +16592,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.988,
-                      "string_lv": 0.8781
+                      "string_equals": 0.9902,
+                      "string_lv": 0.8907
                     },
                     "attempt_id": "2"
                   },
@@ -16601,8 +16601,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9967,
-                      "string_lv": 0.8987
+                      "string_equals": 0.9972,
+                      "string_lv": 0.9059
                     },
                     "attempt_id": "2"
                   },
@@ -16610,16 +16610,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9963,
-                      "string_lv": 0.9113
+                      "string_equals": 0.997,
+                      "string_lv": 0.9193
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9987,
-                  "string_lv": 0.9093
+                  "string_equals": 0.9988,
+                  "string_lv": 0.9157
                 }
               },
               {
@@ -16629,8 +16629,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9985,
-                      "string_lv": 0.8986
+                      "string_equals": 0.9988,
+                      "string_lv": 0.9053
                     },
                     "attempt_id": "2"
                   },
@@ -16647,8 +16647,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9922,
-                      "string_lv": 0.8867
+                      "string_equals": 0.9932,
+                      "string_lv": 0.8952
                     },
                     "attempt_id": "2"
                   },
@@ -16656,8 +16656,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9962,
-                      "string_lv": 0.8967
+                      "string_equals": 0.9969,
+                      "string_lv": 0.9052
                     },
                     "attempt_id": "2"
                   },
@@ -16665,16 +16665,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.8,
-                      "string_lv": 0.7762
+                      "string_equals": 0.825,
+                      "string_lv": 0.7997
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9982,
-                  "string_lv": 0.907
+                  "string_equals": 0.9984,
+                  "string_lv": 0.9126
                 }
               },
               {
@@ -16684,8 +16684,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9982,
-                      "string_lv": 0.9033
+                      "string_equals": 0.9985,
+                      "string_lv": 0.9097
                     },
                     "attempt_id": "2"
                   },
@@ -16693,8 +16693,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9976,
-                      "string_lv": 0.9127
+                      "string_equals": 0.9965,
+                      "string_lv": 0.9195
                     },
                     "attempt_id": "2"
                   },
@@ -16702,8 +16702,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9916,
-                      "string_lv": 0.8813
+                      "string_equals": 0.9929,
+                      "string_lv": 0.8929
                     },
                     "attempt_id": "2"
                   },
@@ -16711,8 +16711,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.993,
-                      "string_lv": 0.8893
+                      "string_equals": 0.9943,
+                      "string_lv": 0.8975
                     },
                     "attempt_id": "2"
                   },
@@ -16728,8 +16728,8 @@
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9985,
-                  "string_lv": 0.9041
+                  "string_equals": 0.9987,
+                  "string_lv": 0.9104
                 }
               },
               {
@@ -16740,7 +16740,7 @@
                     "difference": {
                       "numeric": null,
                       "string_equals": 0.9983,
-                      "string_lv": 0.9065
+                      "string_lv": 0.9123
                     },
                     "attempt_id": "2"
                   },
@@ -16757,8 +16757,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9947,
-                      "string_lv": 0.8789
+                      "string_equals": 0.9956,
+                      "string_lv": 0.8875
                     },
                     "attempt_id": "2"
                   },
@@ -16766,8 +16766,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": null,
-                      "string_equals": 0.9976,
-                      "string_lv": 0.8901
+                      "string_equals": 0.9978,
+                      "string_lv": 0.8977
                     },
                     "attempt_id": "2"
                   },
@@ -16783,15 +16783,15 @@
                 ],
                 "difference": {
                   "numeric": null,
-                  "string_equals": 0.9984,
-                  "string_lv": 0.9021
+                  "string_equals": 0.9986,
+                  "string_lv": 0.9078
                 }
               }
             ],
             "difference": {
               "numeric": null,
-              "string_equals": 0.9989,
-              "string_lv": 0.9088
+              "string_equals": 0.999,
+              "string_lv": 0.9141
             }
           },
           {
@@ -16804,8 +16804,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8881
+                      "string_equals": 0.9923,
+                      "string_lv": 0.8366
                     },
                     "attempt_id": "2"
                   },
@@ -16813,8 +16813,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9194
+                      "string_equals": 0.902,
+                      "string_lv": 0.8658
                     },
                     "attempt_id": "2"
                   },
@@ -16823,7 +16823,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.9322
+                      "string_lv": 0.9037
                     },
                     "attempt_id": "2"
                   },
@@ -16831,8 +16831,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9445
+                      "string_equals": 0.9545,
+                      "string_lv": 0.8404
                     },
                     "attempt_id": "2"
                   },
@@ -16840,16 +16840,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": null,
-                      "string_lv": null
+                      "string_equals": 0.0,
+                      "string_lv": 0.0
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9943,
-                  "string_equals": 0.9857,
-                  "string_lv": 0.8963
+                  "string_equals": 0.9822,
+                  "string_lv": 0.8508
                 }
               },
               {
@@ -16859,8 +16859,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8828
+                      "string_equals": 0.9871,
+                      "string_lv": 0.832
                     },
                     "attempt_id": "3"
                   },
@@ -16868,8 +16868,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.0,
-                      "string_equals": 0.9872,
-                      "string_lv": 0.861
+                      "string_equals": 0.9827,
+                      "string_lv": 0.8547
                     },
                     "attempt_id": "3"
                   },
@@ -16877,8 +16877,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.871
+                      "string_equals": 0.9744,
+                      "string_lv": 0.8249
                     },
                     "attempt_id": "2"
                   },
@@ -16886,8 +16886,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9173
+                      "string_equals": 0.9714,
+                      "string_lv": 0.8464
                     },
                     "attempt_id": "2"
                   },
@@ -16895,16 +16895,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.8,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9128
+                      "string_equals": 0.9571,
+                      "string_lv": 0.8776
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9444,
-                  "string_equals": 0.9935,
-                  "string_lv": 0.886
+                  "string_equals": 0.9931,
+                  "string_lv": 0.8499
                 }
               },
               {
@@ -16914,8 +16914,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.881
+                      "string_equals": 0.9878,
+                      "string_lv": 0.8321
                     },
                     "attempt_id": "2"
                   },
@@ -16923,8 +16923,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9545,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9027
+                      "string_equals": 0.9916,
+                      "string_lv": 0.8874
                     },
                     "attempt_id": "3"
                   },
@@ -16932,8 +16932,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.8,
-                      "string_equals": 0.9556,
-                      "string_lv": 0.819
+                      "string_equals": 0.9281,
+                      "string_lv": 0.7746
                     },
                     "attempt_id": "3"
                   },
@@ -16941,8 +16941,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9029
+                      "string_equals": 0.9789,
+                      "string_lv": 0.8093
                     },
                     "attempt_id": "2"
                   },
@@ -16950,16 +16950,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.6667,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8926
+                      "string_equals": 0.9474,
+                      "string_lv": 0.8252
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9843,
-                  "string_equals": 0.9949,
-                  "string_lv": 0.8838
+                  "string_equals": 0.9939,
+                  "string_lv": 0.8452
                 }
               },
               {
@@ -16969,8 +16969,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.869
+                      "string_equals": 0.9921,
+                      "string_lv": 0.8052
                     },
                     "attempt_id": "2"
                   },
@@ -16978,8 +16978,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9455,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9106
+                      "string_equals": 0.9423,
+                      "string_lv": 0.8667
                     },
                     "attempt_id": "2"
                   },
@@ -16988,7 +16988,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8998
+                      "string_lv": 0.8668
                     },
                     "attempt_id": "2"
                   },
@@ -16996,8 +16996,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 0.9,
-                      "string_lv": 0.8287
+                      "string_equals": 0.9722,
+                      "string_lv": 0.8151
                     },
                     "attempt_id": "2"
                   },
@@ -17005,16 +17005,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8276
+                      "string_equals": 0.975,
+                      "string_lv": 0.8594
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9861,
-                  "string_equals": 0.9986,
-                  "string_lv": 0.8818
+                  "string_equals": 0.9927,
+                  "string_lv": 0.8541
                 }
               },
               {
@@ -17024,8 +17024,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9957,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8739
+                      "string_equals": 0.9944,
+                      "string_lv": 0.821
                     },
                     "attempt_id": "2"
                   },
@@ -17033,8 +17033,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9333,
-                      "string_equals": 1.0,
-                      "string_lv": 0.909
+                      "string_equals": 0.9921,
+                      "string_lv": 0.9122
                     },
                     "attempt_id": "2"
                   },
@@ -17042,8 +17042,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8854
+                      "string_equals": 0.9848,
+                      "string_lv": 0.8625
                     },
                     "attempt_id": "2"
                   },
@@ -17051,8 +17051,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9158
+                      "string_equals": 0.9881,
+                      "string_lv": 0.8201
                     },
                     "attempt_id": "2"
                   },
@@ -17060,16 +17060,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9248
+                      "string_equals": 0.9281,
+                      "string_lv": 0.8779
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9905,
-                  "string_equals": 0.9989,
-                  "string_lv": 0.9005
+                  "string_equals": 0.9964,
+                  "string_lv": 0.8667
                 }
               },
               {
@@ -17079,8 +17079,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9952,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8648
+                      "string_equals": 0.9915,
+                      "string_lv": 0.8202
                     },
                     "attempt_id": "3"
                   },
@@ -17088,8 +17088,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8889,
-                      "string_equals": 0.9926,
-                      "string_lv": 0.9006
+                      "string_equals": 0.9507,
+                      "string_lv": 0.8151
                     },
                     "attempt_id": "2"
                   },
@@ -17098,7 +17098,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.7973
+                      "string_lv": 0.834
                     },
                     "attempt_id": "2"
                   },
@@ -17106,8 +17106,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 1.0,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8897
+                      "string_equals": 0.9957,
+                      "string_lv": 0.8676
                     },
                     "attempt_id": "2"
                   },
@@ -17115,23 +17115,23 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.7143,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8406
+                      "string_equals": 0.7667,
+                      "string_lv": 0.7295
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9767,
-                  "string_equals": 0.9993,
-                  "string_lv": 0.8801
+                  "string_equals": 0.9924,
+                  "string_lv": 0.8505
                 }
               }
             ],
             "difference": {
               "numeric": 0.9802,
-              "string_equals": 0.9984,
-              "string_lv": 0.8903
+              "string_equals": 0.9981,
+              "string_lv": 0.8551
             }
           },
           {
@@ -17144,8 +17144,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9805,
-                      "string_equals": 0.9993,
-                      "string_lv": 0.8605
+                      "string_equals": 0.9994,
+                      "string_lv": 0.884
                     },
                     "attempt_id": "3"
                   },
@@ -17153,8 +17153,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8403,
-                      "string_equals": 0.9993,
-                      "string_lv": 0.8026
+                      "string_equals": 0.9991,
+                      "string_lv": 0.8462
                     },
                     "attempt_id": "2"
                   },
@@ -17162,8 +17162,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9913,
-                      "string_equals": 0.9984,
-                      "string_lv": 0.8612
+                      "string_equals": 0.9985,
+                      "string_lv": 0.8896
                     },
                     "attempt_id": "2"
                   },
@@ -17171,8 +17171,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9855,
-                      "string_equals": 0.9987,
-                      "string_lv": 0.8795
+                      "string_equals": 0.9994,
+                      "string_lv": 0.8842
                     },
                     "attempt_id": "3"
                   },
@@ -17180,8 +17180,8 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.8571,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8653
+                      "string_equals": 0.998,
+                      "string_lv": 0.8814
                     },
                     "attempt_id": "2"
                   }
@@ -17189,7 +17189,7 @@
                 "difference": {
                   "numeric": 0.9535,
                   "string_equals": 0.9994,
-                  "string_lv": 0.8716
+                  "string_lv": 0.888
                 }
               },
               {
@@ -17199,8 +17199,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9922,
-                      "string_equals": 0.9983,
-                      "string_lv": 0.8403
+                      "string_equals": 0.9989,
+                      "string_lv": 0.8728
                     },
                     "attempt_id": "2"
                   },
@@ -17208,8 +17208,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9886,
-                      "string_equals": 0.9977,
-                      "string_lv": 0.8763
+                      "string_equals": 0.9984,
+                      "string_lv": 0.8836
                     },
                     "attempt_id": "2"
                   },
@@ -17217,8 +17217,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9788,
-                      "string_equals": 0.9987,
-                      "string_lv": 0.848
+                      "string_equals": 0.9994,
+                      "string_lv": 0.8777
                     },
                     "attempt_id": "2"
                   },
@@ -17226,8 +17226,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9754,
-                      "string_equals": 0.9993,
-                      "string_lv": 0.8806
+                      "string_equals": 0.9996,
+                      "string_lv": 0.8843
                     },
                     "attempt_id": "2"
                   },
@@ -17235,8 +17235,8 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9343,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8363
+                      "string_equals": 0.9996,
+                      "string_lv": 0.8667
                     },
                     "attempt_id": "3"
                   }
@@ -17244,7 +17244,7 @@
                 "difference": {
                   "numeric": 0.979,
                   "string_equals": 0.9996,
-                  "string_lv": 0.8722
+                  "string_lv": 0.8843
                 }
               },
               {
@@ -17254,8 +17254,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9829,
-                      "string_equals": 0.9981,
-                      "string_lv": 0.8398
+                      "string_equals": 0.9988,
+                      "string_lv": 0.8668
                     },
                     "attempt_id": "2"
                   },
@@ -17263,8 +17263,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9829,
-                      "string_equals": 0.997,
-                      "string_lv": 0.8814
+                      "string_equals": 0.9976,
+                      "string_lv": 0.8847
                     },
                     "attempt_id": "4"
                   },
@@ -17272,8 +17272,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9917,
-                      "string_equals": 0.9975,
-                      "string_lv": 0.8308
+                      "string_equals": 0.9978,
+                      "string_lv": 0.8652
                     },
                     "attempt_id": "2"
                   },
@@ -17281,8 +17281,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9763,
-                      "string_equals": 0.9987,
-                      "string_lv": 0.8801
+                      "string_equals": 0.9994,
+                      "string_lv": 0.8863
                     },
                     "attempt_id": "2"
                   },
@@ -17291,7 +17291,7 @@
                     "difference": {
                       "numeric": 0.8721,
                       "string_equals": 1.0,
-                      "string_lv": 0.8159
+                      "string_lv": 0.86
                     },
                     "attempt_id": "2"
                   }
@@ -17299,7 +17299,7 @@
                 "difference": {
                   "numeric": 0.9769,
                   "string_equals": 0.9996,
-                  "string_lv": 0.8706
+                  "string_lv": 0.8831
                 }
               },
               {
@@ -17309,8 +17309,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9864,
-                      "string_equals": 0.9976,
-                      "string_lv": 0.8393
+                      "string_equals": 0.9984,
+                      "string_lv": 0.8732
                     },
                     "attempt_id": "2"
                   },
@@ -17318,8 +17318,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9681,
-                      "string_equals": 0.9957,
-                      "string_lv": 0.8762
+                      "string_equals": 0.9964,
+                      "string_lv": 0.8775
                     },
                     "attempt_id": "2"
                   },
@@ -17327,8 +17327,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9917,
-                      "string_equals": 0.9972,
-                      "string_lv": 0.8365
+                      "string_equals": 0.9973,
+                      "string_lv": 0.8684
                     },
                     "attempt_id": "2"
                   },
@@ -17336,8 +17336,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9848,
-                      "string_equals": 0.994,
-                      "string_lv": 0.8802
+                      "string_equals": 0.9957,
+                      "string_lv": 0.8892
                     },
                     "attempt_id": "2"
                   },
@@ -17345,16 +17345,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.936,
-                      "string_equals": 0.9942,
-                      "string_lv": 0.8024
+                      "string_equals": 0.9958,
+                      "string_lv": 0.8562
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9804,
-                  "string_equals": 0.9991,
-                  "string_lv": 0.8703
+                  "string_equals": 0.9993,
+                  "string_lv": 0.8825
                 }
               },
               {
@@ -17364,8 +17364,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9835,
-                      "string_equals": 0.9974,
-                      "string_lv": 0.8392
+                      "string_equals": 0.9983,
+                      "string_lv": 0.8702
                     },
                     "attempt_id": "2"
                   },
@@ -17373,8 +17373,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9119,
-                      "string_equals": 0.9982,
-                      "string_lv": 0.8517
+                      "string_equals": 0.9833,
+                      "string_lv": 0.8719
                     },
                     "attempt_id": "2"
                   },
@@ -17382,8 +17382,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9762,
-                      "string_equals": 0.9955,
-                      "string_lv": 0.827
+                      "string_equals": 0.9965,
+                      "string_lv": 0.8647
                     },
                     "attempt_id": "2"
                   },
@@ -17391,8 +17391,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9744,
-                      "string_equals": 0.9977,
-                      "string_lv": 0.8706
+                      "string_equals": 0.9986,
+                      "string_lv": 0.8836
                     },
                     "attempt_id": "2"
                   },
@@ -17400,16 +17400,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9867,
-                      "string_equals": 0.9981,
-                      "string_lv": 0.844
+                      "string_equals": 0.9983,
+                      "string_lv": 0.8666
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9657,
-                  "string_equals": 0.9995,
-                  "string_lv": 0.8725
+                  "string_equals": 0.9986,
+                  "string_lv": 0.8853
                 }
               },
               {
@@ -17419,8 +17419,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9898,
-                      "string_equals": 0.9973,
-                      "string_lv": 0.8519
+                      "string_equals": 0.9981,
+                      "string_lv": 0.8786
                     },
                     "attempt_id": "2"
                   },
@@ -17428,8 +17428,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9617,
-                      "string_equals": 0.9973,
-                      "string_lv": 0.8745
+                      "string_equals": 0.998,
+                      "string_lv": 0.877
                     },
                     "attempt_id": "2"
                   },
@@ -17437,8 +17437,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9789,
-                      "string_equals": 0.9943,
-                      "string_lv": 0.8478
+                      "string_equals": 0.9956,
+                      "string_lv": 0.8806
                     },
                     "attempt_id": "2"
                   },
@@ -17446,8 +17446,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9892,
-                      "string_equals": 0.9981,
-                      "string_lv": 0.8568
+                      "string_equals": 0.9989,
+                      "string_lv": 0.867
                     },
                     "attempt_id": "2"
                   },
@@ -17455,8 +17455,8 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9448,
-                      "string_equals": 0.9971,
-                      "string_lv": 0.8509
+                      "string_equals": 0.9957,
+                      "string_lv": 0.8727
                     },
                     "attempt_id": "2"
                   }
@@ -17464,14 +17464,14 @@
                 "difference": {
                   "numeric": 0.9791,
                   "string_equals": 0.9993,
-                  "string_lv": 0.8726
+                  "string_lv": 0.8825
                 }
               }
             ],
             "difference": {
               "numeric": 0.9785,
-              "string_equals": 0.9998,
-              "string_lv": 0.8754
+              "string_equals": 0.9997,
+              "string_lv": 0.8859
             }
           },
           {
@@ -17484,8 +17484,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9972,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8779
+                      "string_equals": 0.9989,
+                      "string_lv": 0.7796
                     },
                     "attempt_id": "2"
                   },
@@ -17493,8 +17493,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.4052,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8539
+                      "string_equals": 0.9905,
+                      "string_lv": 0.8368
                     },
                     "attempt_id": "2"
                   },
@@ -17503,7 +17503,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8496
+                      "string_lv": 0.8642
                     },
                     "attempt_id": "2"
                   },
@@ -17512,7 +17512,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8529
+                      "string_lv": 0.8225
                     },
                     "attempt_id": "2"
                   },
@@ -17521,15 +17521,15 @@
                     "difference": {
                       "numeric": 0.2747,
                       "string_equals": 1.0,
-                      "string_lv": 0.8798
+                      "string_lv": 0.88
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9378,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8744
+                  "string_equals": 0.9972,
+                  "string_lv": 0.8275
                 }
               },
               {
@@ -17539,8 +17539,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9915,
-                      "string_equals": 1.0,
-                      "string_lv": 0.878
+                      "string_equals": 0.9987,
+                      "string_lv": 0.7753
                     },
                     "attempt_id": "2"
                   },
@@ -17548,8 +17548,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9231,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8963
+                      "string_equals": 0.9683,
+                      "string_lv": 0.8484
                     },
                     "attempt_id": "2"
                   },
@@ -17558,7 +17558,7 @@
                     "difference": {
                       "numeric": 0.989,
                       "string_equals": 1.0,
-                      "string_lv": 0.8797
+                      "string_lv": 0.8551
                     },
                     "attempt_id": "3"
                   },
@@ -17567,7 +17567,7 @@
                     "difference": {
                       "numeric": 0.9893,
                       "string_equals": 1.0,
-                      "string_lv": 0.8783
+                      "string_lv": 0.8129
                     },
                     "attempt_id": "2"
                   },
@@ -17576,15 +17576,15 @@
                     "difference": {
                       "numeric": 0.984,
                       "string_equals": 1.0,
-                      "string_lv": 0.905
+                      "string_lv": 0.7979
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9837,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8865
+                  "string_equals": 0.9977,
+                  "string_lv": 0.8073
                 }
               },
               {
@@ -17594,8 +17594,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9895,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8729
+                      "string_equals": 0.998,
+                      "string_lv": 0.7895
                     },
                     "attempt_id": "2"
                   },
@@ -17603,8 +17603,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8699,
-                      "string_equals": 0.9942,
-                      "string_lv": 0.8888
+                      "string_equals": 0.9602,
+                      "string_lv": 0.8664
                     },
                     "attempt_id": "2"
                   },
@@ -17613,7 +17613,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8359
+                      "string_lv": 0.8495
                     },
                     "attempt_id": "2"
                   },
@@ -17622,7 +17622,7 @@
                     "difference": {
                       "numeric": 0.9974,
                       "string_equals": 1.0,
-                      "string_lv": 0.8762
+                      "string_lv": 0.7639
                     },
                     "attempt_id": "2"
                   },
@@ -17630,16 +17630,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9649,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8907
+                      "string_equals": 0.9968,
+                      "string_lv": 0.8456
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.973,
-                  "string_equals": 0.9998,
-                  "string_lv": 0.8839
+                  "string_equals": 0.9977,
+                  "string_lv": 0.8272
                 }
               },
               {
@@ -17649,8 +17649,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9889,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8718
+                      "string_equals": 0.9989,
+                      "string_lv": 0.755
                     },
                     "attempt_id": "2"
                   },
@@ -17658,8 +17658,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9926,
-                      "string_equals": 0.9804,
-                      "string_lv": 0.914
+                      "string_equals": 0.9657,
+                      "string_lv": 0.842
                     },
                     "attempt_id": "3"
                   },
@@ -17668,7 +17668,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8911
+                      "string_lv": 0.8372
                     },
                     "attempt_id": "2"
                   },
@@ -17677,7 +17677,7 @@
                     "difference": {
                       "numeric": 0.997,
                       "string_equals": 1.0,
-                      "string_lv": 0.8631
+                      "string_lv": 0.7976
                     },
                     "attempt_id": "2"
                   },
@@ -17685,16 +17685,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.8366,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8783
+                      "string_equals": 0.975,
+                      "string_lv": 0.7905
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9837,
-                  "string_equals": 0.9991,
-                  "string_lv": 0.8906
+                  "string_equals": 0.9973,
+                  "string_lv": 0.7994
                 }
               },
               {
@@ -17704,8 +17704,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9963,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8709
+                      "string_equals": 0.9979,
+                      "string_lv": 0.7834
                     },
                     "attempt_id": "2"
                   },
@@ -17713,8 +17713,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9002,
-                      "string_equals": 0.99,
-                      "string_lv": 0.8947
+                      "string_equals": 0.9721,
+                      "string_lv": 0.8346
                     },
                     "attempt_id": "2"
                   },
@@ -17723,7 +17723,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8646
+                      "string_lv": 0.8269
                     },
                     "attempt_id": "2"
                   },
@@ -17732,7 +17732,7 @@
                     "difference": {
                       "numeric": 0.9984,
                       "string_equals": 1.0,
-                      "string_lv": 0.8673
+                      "string_lv": 0.7939
                     },
                     "attempt_id": "2"
                   },
@@ -17740,16 +17740,16 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9092,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8793
+                      "string_equals": 0.9972,
+                      "string_lv": 0.8199
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9828,
-                  "string_equals": 0.9995,
-                  "string_lv": 0.8811
+                  "string_equals": 0.9975,
+                  "string_lv": 0.8069
                 }
               },
               {
@@ -17759,8 +17759,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9876,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8555
+                      "string_equals": 0.9985,
+                      "string_lv": 0.708
                     },
                     "attempt_id": "2"
                   },
@@ -17768,8 +17768,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8246,
-                      "string_equals": 1.0,
-                      "string_lv": 0.882
+                      "string_equals": 0.9869,
+                      "string_lv": 0.8661
                     },
                     "attempt_id": "2"
                   },
@@ -17778,7 +17778,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8331
+                      "string_lv": 0.8556
                     },
                     "attempt_id": "2"
                   },
@@ -17787,7 +17787,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8652
+                      "string_lv": 0.8104
                     },
                     "attempt_id": "2"
                   },
@@ -17795,23 +17795,23 @@
                     "name": "boundary",
                     "difference": {
                       "numeric": 0.9218,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8681
+                      "string_equals": 0.998,
+                      "string_lv": 0.8251
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9758,
-                  "string_equals": 1.0,
-                  "string_lv": 0.8751
+                  "string_equals": 0.9989,
+                  "string_lv": 0.8044
                 }
               }
             ],
             "difference": {
               "numeric": 0.9759,
-              "string_equals": 0.9999,
-              "string_lv": 0.8831
+              "string_equals": 0.9985,
+              "string_lv": 0.812
             }
           },
           {
@@ -18505,7 +18505,7 @@
                     "difference": {
                       "numeric": 0.9394,
                       "string_equals": 1.0,
-                      "string_lv": 0.8246
+                      "string_lv": 0.8579
                     },
                     "attempt_id": "2"
                   },
@@ -18514,7 +18514,7 @@
                     "difference": {
                       "numeric": 0.8214,
                       "string_equals": 1.0,
-                      "string_lv": 0.864
+                      "string_lv": 0.9012
                     },
                     "attempt_id": "2"
                   },
@@ -18523,7 +18523,7 @@
                     "difference": {
                       "numeric": 0.9444,
                       "string_equals": 1.0,
-                      "string_lv": 0.8454
+                      "string_lv": 0.8863
                     },
                     "attempt_id": "2"
                   },
@@ -18532,7 +18532,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8981
+                      "string_lv": 0.9018
                     },
                     "attempt_id": "2"
                   },
@@ -18541,15 +18541,15 @@
                     "difference": {
                       "numeric": 0.8,
                       "string_equals": 1.0,
-                      "string_lv": 0.9554
+                      "string_lv": 0.9296
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.8853,
-                  "string_equals": 0.999,
-                  "string_lv": 0.8481
+                  "string_equals": 0.9982,
+                  "string_lv": 0.8783
                 }
               },
               {
@@ -18560,7 +18560,7 @@
                     "difference": {
                       "numeric": 0.9333,
                       "string_equals": 1.0,
-                      "string_lv": 0.8617
+                      "string_lv": 0.8875
                     },
                     "attempt_id": "2"
                   },
@@ -18568,8 +18568,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8095,
-                      "string_equals": 1.0,
-                      "string_lv": 0.9522
+                      "string_equals": 0.8909,
+                      "string_lv": 0.8706
                     },
                     "attempt_id": "2"
                   },
@@ -18578,7 +18578,7 @@
                     "difference": {
                       "numeric": 0.9524,
                       "string_equals": 1.0,
-                      "string_lv": 0.8591
+                      "string_lv": 0.8995
                     },
                     "attempt_id": "2"
                   },
@@ -18586,8 +18586,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9444,
-                      "string_equals": 0.9722,
-                      "string_lv": 0.8345
+                      "string_equals": 0.9818,
+                      "string_lv": 0.8765
                     },
                     "attempt_id": "3"
                   },
@@ -18596,15 +18596,15 @@
                     "difference": {
                       "numeric": 0.9615,
                       "string_equals": 1.0,
-                      "string_lv": 0.886
+                      "string_lv": 0.9102
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9427,
-                  "string_equals": 0.9994,
-                  "string_lv": 0.8715
+                  "string_equals": 0.9976,
+                  "string_lv": 0.898
                 }
               },
               {
@@ -18615,7 +18615,7 @@
                     "difference": {
                       "numeric": 0.9415,
                       "string_equals": 1.0,
-                      "string_lv": 0.8258
+                      "string_lv": 0.8513
                     },
                     "attempt_id": "2"
                   },
@@ -18623,8 +18623,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.8526,
-                      "string_equals": 0.996,
-                      "string_lv": 0.8853
+                      "string_equals": 0.9967,
+                      "string_lv": 0.8951
                     },
                     "attempt_id": "2"
                   },
@@ -18633,7 +18633,7 @@
                     "difference": {
                       "numeric": 0.9333,
                       "string_equals": 1.0,
-                      "string_lv": 0.8425
+                      "string_lv": 0.8871
                     },
                     "attempt_id": "2"
                   },
@@ -18641,8 +18641,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9778,
-                      "string_equals": 0.9848,
-                      "string_lv": 0.8189
+                      "string_equals": 0.9905,
+                      "string_lv": 0.8634
                     },
                     "attempt_id": "2"
                   },
@@ -18651,15 +18651,15 @@
                     "difference": {
                       "numeric": 0.9333,
                       "string_equals": 1.0,
-                      "string_lv": 0.8877
+                      "string_lv": 0.8124
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.8951,
-                  "string_equals": 0.9987,
-                  "string_lv": 0.8528
+                  "string_equals": 0.9992,
+                  "string_lv": 0.876
                 }
               },
               {
@@ -18669,8 +18669,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9429,
-                      "string_equals": 0.9684,
-                      "string_lv": 0.8046
+                      "string_equals": 0.9841,
+                      "string_lv": 0.8475
                     },
                     "attempt_id": "2"
                   },
@@ -18678,8 +18678,8 @@
                     "name": "edge",
                     "difference": {
                       "numeric": 0.9167,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8358
+                      "string_equals": 0.9905,
+                      "string_lv": 0.9142
                     },
                     "attempt_id": "2"
                   },
@@ -18687,8 +18687,8 @@
                     "name": "invalid",
                     "difference": {
                       "numeric": 0.9643,
-                      "string_equals": 1.0,
-                      "string_lv": 0.8122
+                      "string_equals": 0.9848,
+                      "string_lv": 0.8525
                     },
                     "attempt_id": "2"
                   },
@@ -18696,8 +18696,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9722,
-                      "string_equals": 0.9872,
-                      "string_lv": 0.8429
+                      "string_equals": 0.9926,
+                      "string_lv": 0.8713
                     },
                     "attempt_id": "2"
                   },
@@ -18706,15 +18706,15 @@
                     "difference": {
                       "numeric": 0.5143,
                       "string_equals": 1.0,
-                      "string_lv": 0.8856
+                      "string_lv": 0.9047
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.8815,
-                  "string_equals": 0.9963,
-                  "string_lv": 0.8406
+                  "string_equals": 0.9974,
+                  "string_lv": 0.8812
                 }
               },
               {
@@ -18724,8 +18724,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9275,
-                      "string_equals": 0.961,
-                      "string_lv": 0.7868
+                      "string_equals": 0.9806,
+                      "string_lv": 0.8404
                     },
                     "attempt_id": "2"
                   },
@@ -18734,7 +18734,7 @@
                     "difference": {
                       "numeric": 0.8182,
                       "string_equals": 1.0,
-                      "string_lv": 0.8988
+                      "string_lv": 0.9327
                     },
                     "attempt_id": "2"
                   },
@@ -18743,7 +18743,7 @@
                     "difference": {
                       "numeric": 0.9722,
                       "string_equals": 1.0,
-                      "string_lv": 0.8492
+                      "string_lv": 0.8861
                     },
                     "attempt_id": "2"
                   },
@@ -18751,8 +18751,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9487,
-                      "string_equals": 0.9615,
-                      "string_lv": 0.8135
+                      "string_equals": 0.975,
+                      "string_lv": 0.8584
                     },
                     "attempt_id": "2"
                   },
@@ -18761,15 +18761,15 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.9474
+                      "string_lv": 0.9825
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9073,
-                  "string_equals": 0.9934,
-                  "string_lv": 0.8476
+                  "string_equals": 0.9965,
+                  "string_lv": 0.8876
                 }
               },
               {
@@ -18779,8 +18779,8 @@
                     "name": "complex",
                     "difference": {
                       "numeric": 0.9412,
-                      "string_equals": 0.9935,
-                      "string_lv": 0.8672
+                      "string_equals": 0.9972,
+                      "string_lv": 0.8623
                     },
                     "attempt_id": "2"
                   },
@@ -18789,7 +18789,7 @@
                     "difference": {
                       "numeric": 0.9333,
                       "string_equals": 1.0,
-                      "string_lv": 0.9165
+                      "string_lv": 0.9428
                     },
                     "attempt_id": "3"
                   },
@@ -18798,7 +18798,7 @@
                     "difference": {
                       "numeric": 1.0,
                       "string_equals": 1.0,
-                      "string_lv": 0.8648
+                      "string_lv": 0.8894
                     },
                     "attempt_id": "3"
                   },
@@ -18806,8 +18806,8 @@
                     "name": "baseline",
                     "difference": {
                       "numeric": 0.9833,
-                      "string_equals": 0.9853,
-                      "string_lv": 0.8368
+                      "string_equals": 0.9913,
+                      "string_lv": 0.8735
                     },
                     "attempt_id": "2"
                   },
@@ -18816,22 +18816,22 @@
                     "difference": {
                       "numeric": 0.7222,
                       "string_equals": 1.0,
-                      "string_lv": 0.8849
+                      "string_lv": 0.9016
                     },
                     "attempt_id": "2"
                   }
                 ],
                 "difference": {
                   "numeric": 0.9325,
-                  "string_equals": 0.9988,
-                  "string_lv": 0.8727
+                  "string_equals": 0.9993,
+                  "string_lv": 0.8992
                 }
               }
             ],
             "difference": {
               "numeric": 0.908,
               "string_equals": 0.9994,
-              "string_lv": 0.8573
+              "string_lv": 0.8873
             }
           }
         ]
@@ -18861,29 +18861,29 @@
         "addressbook": {
           "difference": {
             "numeric": null,
-            "string_equals": 0.9986,
-            "string_lv": 0.9103
+            "string_equals": 0.9988,
+            "string_lv": 0.9147
           }
         },
         "myexpenses": {
           "difference": {
             "numeric": 0.9905,
-            "string_equals": 0.999,
-            "string_lv": 0.8812
+            "string_equals": 0.9988,
+            "string_lv": 0.8326
           }
         },
         "restaurant": {
           "difference": {
             "numeric": 0.9802,
-            "string_equals": 0.9999,
-            "string_lv": 0.8818
+            "string_equals": 0.9998,
+            "string_lv": 0.8902
           }
         },
         "vehiclerental": {
           "difference": {
             "numeric": 0.9806,
-            "string_equals": 1.0,
-            "string_lv": 0.873
+            "string_equals": 0.9984,
+            "string_lv": 0.7999
           }
         },
         "statemachine": {
@@ -18903,8 +18903,8 @@
         "videoclub": {
           "difference": {
             "numeric": 0.9238,
-            "string_equals": 0.9996,
-            "string_lv": 0.8516
+            "string_equals": 0.9997,
+            "string_lv": 0.885
           }
         },
         "all experiments": {

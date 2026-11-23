@@ -135,8 +135,9 @@ export const METRIC_EXPLANATIONS = {
       "StringLv = Sum of (Levenshtein Distance(a, b) / max(length(a), length(b))) for all string pairs / Total number of possible pairs (n * (n - 1) / 2)",
       "GED = Normalized diversity D = GED / (|V_A| + |E_A| + |V_B| + |E_B|). Empty vs empty is 0. 0 = red = identical graphs; values closer to 1 = green = more structurally different. Edit operations: nodes, edges, node labels, edge labels [https://github.com/a-coman/ged]",
       "GraKeL = Normalized dissimilarity = sqrt(max(0, 1 - normalized kernel similarity)). 0 = red = structurally identical according to the kernel; values closer to 1 = green = more structurally different. Undefined comparisons remain N/A: they are not replaced by 0 or 1 and are excluded from mean and standard deviation.",
-      "Shannon (Active) = Entropy / log2(Number of unique groups actually generated). Measures how evenly the generated values are distributed, considering only the categories the LLM actually used.",
-      "Shannon (All) = Entropy / log2(Total number of valid groups defined in the model). Measures how evenly the generated values are distributed against the full spectrum of all possible valid options defined in the .use file.",
+      "Shannon Enums (Active) = Entropy / log2(Number of unique literals actually generated). Measures how evenly the generated values are distributed, considering only the categories the LLM actually used.",
+      "Shannon Enums (All) = Entropy / log2(Total number of literals defined in the enumeration). Measures how evenly the generated values are distributed against the full spectrum of all possible valid options defined in the .use file.",
+      "Shannon Booleans = Entropy / log2(2), the same evenness for Boolean attributes, reported separately. With two literals, the Active and All scores always coincide.",
     ],
   },
   coverage: {

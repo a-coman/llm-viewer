@@ -331,10 +331,14 @@ export interface DiversityMetrics {
   ged?: GedSummary;
   grakel?: GedSummary;
   shannon?: GedSummary;
-  shannonActive?: number;
-  shannonAll?: number;
-  shannonActiveStd?: number;
-  shannonAllStd?: number;
+  // Shannon evenness, separately for enumeration and Boolean attributes
+  shannonEnumAll?: number;
+  shannonEnumAllStd?: number;
+  shannonEnumActive?: number;
+  shannonEnumActiveStd?: number;
+  // For a Boolean both evenness scores coincide, so only one is kept
+  shannonBool?: number;
+  shannonBoolStd?: number;
 }
 
 // --- GED (Graph Edit Distance) Types ---
@@ -416,8 +420,11 @@ export interface ShannonSummaryGroups {
   eveness_all_groups: GedSummary;
 }
 
+export type ShannonKind = "enum" | "bool";
+
 export interface ShannonSpecificEntry {
   name: string;
+  kind?: ShannonKind;
   values: Record<string, number>;
   shannon: {
     eveness_active_groups: number;
@@ -450,7 +457,7 @@ export interface ShannonExperimentEntry {
 }
 
 export interface ShannonModeData {
-  shannon: ShannonSummaryGroups;
+  shannon: Partial<Record<ShannonKind, ShannonSummaryGroups>>;
   number_experiments: number;
   experiments: ShannonExperimentEntry[];
 }

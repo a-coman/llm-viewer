@@ -110,24 +110,35 @@ def compute_mean_std(values: List[float], decimals: int = 4) -> Dict[str, float]
 
 def compute_shannon_summary(
     specific_entries: List[Dict[str, Any]],
-) -> Dict[str, Dict[str, float]]:
+) -> Dict[str, Any]:
     """
-    Build the {eveness_active_groups, eveness_all_groups} mean/std summary
-    from specific entries.
+    Build the {enum, bool} summaries, each with {eveness_active_groups,
+    eveness_all_groups} mean/std, from specific entries. A kind without
+    attributes is left out.
     """
-    active_values = [
-        float(s.get("shannon", {}).get("eveness_active_groups", 0.0))
-        for s in specific_entries
-    ]
-    all_values = [
-        float(s.get("shannon", {}).get("eveness_all_groups", 0.0))
-        for s in specific_entries
-    ]
+    summary: Dict[str, Any] = {}
+    for kind in SHANNON_KINDS:
+        entries = [s for s in specific_entries if s.get("kind", "enum") == kind]
+        if not entries:
+            continue
+        summary[kind] = {
+            "eveness_active_groups": compute_mean_std(
+                [float(s["shannon"]["eveness_active_groups"]) for s in entries]
+            ),
+            "eveness_all_groups": compute_mean_std(
+                [float(s["shannon"]["eveness_all_groups"]) for s in entries]
+            ),
+        }
+    return summary
 
-    return {
-        "eveness_active_groups": compute_mean_std(active_values),
-        "eveness_all_groups": compute_mean_std(all_values),
-    }
+
+BOOLEAN_LITERALS = {"true", "false"}
+SHANNON_KINDS = ("enum", "bool")
+
+
+def attribute_kind(values_map: Dict[str, Any]) -> str:
+    """An attribute whose literals are exactly true/false is a Boolean, otherwise an enumeration."""
+    return "bool" if set(values_map) == BOOLEAN_LITERALS else "enum"
 
 
 def parse_specific_entries(text: str) -> List[Dict[str, Any]]:
@@ -190,6 +201,7 @@ def parse_specific_entries(text: str) -> List[Dict[str, Any]]:
         specifics.append(
             {
                 "name": metric_name,
+                "kind": attribute_kind(values_map),
                 "values": values_map,
                 "shannon": {
                     "eveness_active_groups": round(eveness_active, 4),
@@ -440,26 +452,8 @@ def ensure_model_bucket(output_by_model: Dict[str, Any], model_id: str) -> None:
         return
 
     output_by_model[model_id] = {
-        "simple": {
-            "shannon": {
-                "eveness_active_groups": {"mean": 0.0, "std": 0.0},
-                "eveness_all_groups": {"mean": 0.0, "std": 0.0},
-            },
-            "number_experiments": 0,
-            "experiments": [],
-        },
-        "cot": {
-            "shannon": {
-                "eveness_active_groups": {"mean": 0.0, "std": 0.0},
-                "eveness_all_groups": {"mean": 0.0, "std": 0.0},
-            },
-            "number_experiments": 0,
-            "experiments": [],
-        },
-        "simple_active_values": [],
-        "simple_all_values": [],
-        "cot_active_values": [],
-        "cot_all_values": [],
+        "simple": {"shannon": {}, "number_experiments": 0, "experiments": []},
+        "cot": {"shannon": {}, "number_experiments": 0, "experiments": []},
     }
 
 
@@ -498,25 +492,6 @@ if __name__ == "__main__":
                 output_by_model[model_id][exp_type]["experiments"].append(exp)
                 output_by_model[model_id][exp_type]["number_experiments"] += 1
 
-                specific_entries = exp.get("specific", [])
-                active_values = [
-                    float(s.get("shannon", {}).get("eveness_active_groups", 0.0))
-                    for s in specific_entries
-                ]
-                all_values = [
-                    float(s.get("shannon", {}).get("eveness_all_groups", 0.0))
-                    for s in specific_entries
-                ]
-
-                if exp_type == "simple":
-                    output_by_model[model_id]["simple_active_values"].extend(
-                        active_values
-                    )
-                    output_by_model[model_id]["simple_all_values"].extend(all_values)
-                else:
-                    output_by_model[model_id]["cot_active_values"].extend(active_values)
-                    output_by_model[model_id]["cot_all_values"].extend(all_values)
-
             print(f"Processed Shannon for: {shannon_path}")
             print(f"  - Model: {model_id}")
             print(f"  - Type: {exp_type}")
@@ -532,15 +507,14 @@ if __name__ == "__main__":
     for model_id in sorted(output_by_model.keys()):
         model_data = output_by_model[model_id]
 
-        simple_active = compute_mean_std(model_data["simple_active_values"])
-        simple_all = compute_mean_std(model_data["simple_all_values"])
-        cot_active = compute_mean_std(model_data["cot_active_values"])
-        cot_all = compute_mean_std(model_data["cot_all_values"])
-
-        model_data["simple"]["shannon"]["eveness_active_groups"] = simple_active
-        model_data["simple"]["shannon"]["eveness_all_groups"] = simple_all
-        model_data["cot"]["shannon"]["eveness_active_groups"] = cot_active
-        model_data["cot"]["shannon"]["eveness_all_groups"] = cot_all
+        # Across-instance evenness of every attribute of every domain, per kind
+        for exp_type in ("simple", "cot"):
+            all_specific = [
+                s
+                for exp in model_data[exp_type]["experiments"]
+                for s in exp.get("specific", [])
+            ]
+            model_data[exp_type]["shannon"] = compute_shannon_summary(all_specific)
 
         experiments_output.append(
             {
@@ -559,29 +533,12 @@ if __name__ == "__main__":
     print(f"\nOutput written to: {output_path}")
     for model_id in sorted(output_by_model.keys()):
         print(f"Model {model_id}")
-        print(
-            f"  Simple experiments: {output_by_model[model_id]['simple']['number_experiments']}"
-        )
-        print(
-            "    Simple Active Mean/Std: "
-            f"{output_by_model[model_id]['simple']['shannon']['eveness_active_groups']['mean']:.4f} / "
-            f"{output_by_model[model_id]['simple']['shannon']['eveness_active_groups']['std']:.4f}"
-        )
-        print(
-            "    Simple All Mean/Std: "
-            f"{output_by_model[model_id]['simple']['shannon']['eveness_all_groups']['mean']:.4f} / "
-            f"{output_by_model[model_id]['simple']['shannon']['eveness_all_groups']['std']:.4f}"
-        )
-        print(
-            f"  CoT experiments: {output_by_model[model_id]['cot']['number_experiments']}"
-        )
-        print(
-            "    CoT Active Mean/Std: "
-            f"{output_by_model[model_id]['cot']['shannon']['eveness_active_groups']['mean']:.4f} / "
-            f"{output_by_model[model_id]['cot']['shannon']['eveness_active_groups']['std']:.4f}"
-        )
-        print(
-            "    CoT All Mean/Std: "
-            f"{output_by_model[model_id]['cot']['shannon']['eveness_all_groups']['mean']:.4f} / "
-            f"{output_by_model[model_id]['cot']['shannon']['eveness_all_groups']['std']:.4f}"
-        )
+        for exp_type, label in (("simple", "Simple"), ("cot", "CoT")):
+            mode = output_by_model[model_id][exp_type]
+            print(f"  {label} experiments: {mode['number_experiments']}")
+            for kind, summary in mode["shannon"].items():
+                for score in ("eveness_all_groups", "eveness_active_groups"):
+                    print(
+                        f"    {label} {kind} {score} Mean/Std: "
+                        f"{summary[score]['mean']:.4f} / {summary[score]['std']:.4f}"
+                    )
