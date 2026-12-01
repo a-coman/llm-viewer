@@ -48,8 +48,8 @@ uv run src/scripts/metrics_to_json.py
 | `difference_to_json.py` | `simpleDifference.md`, `cotDifference.md`, `combinedDifference.md` (llm-evaluator) | `public/difference.json` |
 | `shannon_to_json.py`    | `simpleshannon.md`, `cotshannon.md` (llm-evaluator)              | `public/shannon.json`     |
 | `judge_to_json.py`      | `judge-logs.md`, `judge-responses.md`, `judge-results.md` (llm-evaluator) | `public/judge.json` |
-| `ged_to_json.py`        | `ged_v2.json` (ged), or the older `ged_wl.md`                    | `public/ged.json`         |
-| `grakel_to_json.py`     | `grakel.md` (graphdiff)                                          | `public/grakel.json`      |
+| `ged_to_json.py`        | `ged_v2.json` and `ged_v2.md` (ged)                              | `public/ged.json`         |
+| `grakel_to_json.py`     | `grakel_wl.md` (graphdiff), association variant                  | `public/grakel.json`      |
 
 To add new results, copy the dataset into `public/data/dataset`, rerun the scripts and add the experiment to `DATASETS` if it is new.
 

@@ -69,8 +69,8 @@ def extract_experiment_metadata(report_path: str) -> tuple[str, str, str]:
     return model_id, experiment_type, f"{experiment_type}-{domain_name}-{timestamp}"
 
 
-def parse_graph_data(text: str, labels: list[str]) -> dict[str, dict[str, str]]:
-    """Parse adjacency, labels, and edges from v2 and legacy GED reports."""
+def parse_graph_data(text: str) -> dict[str, dict[str, str]]:
+    """Parse adjacency, labels, and edges from a ged_v2.md report."""
     section_match = re.search(
         r"# Adj(?:acency)?, edges?, and labels?\s*\n```(?:text)?\n(.*?)```",
         text,
@@ -91,18 +91,6 @@ def parse_graph_data(text: str, labels: list[str]) -> dict[str, dict[str, str]]:
             r"^Edges-gen(\d+)/([a-zA-Z]+)\.soil:\s*(\[.*?\])", re.MULTILINE
         ),
     }
-    legacy_patterns = {
-        "adjacency": re.compile(
-            r"^Adj(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\[\[.*?\]\])", re.MULTILINE
-        ),
-        "labels": re.compile(
-            r"^Labels(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\{.*?\})", re.MULTILINE
-        ),
-        "edges": re.compile(
-            r"^Edges(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\[.*?\])", re.MULTILINE
-        ),
-    }
-
     result: dict[str, dict[str, str]] = {}
 
     def add_entry(key: str, field: str, value: str) -> None:
@@ -111,17 +99,6 @@ def parse_graph_data(text: str, labels: list[str]) -> dict[str, dict[str, str]]:
     for field, pattern in v2_patterns.items():
         for generation_id, category, value in pattern.findall(section):
             add_entry(f"{category.lower()}{generation_id}", field, value)
-
-    for field, pattern in legacy_patterns.items():
-        for number, category, value in pattern.findall(section):
-            if category:
-                key = f"{category.lower()}{number}"
-            else:
-                ordinal = int(number) - 1
-                key = (
-                    labels[ordinal] if 0 <= ordinal < len(labels) else f"output{number}"
-                )
-            add_entry(key, field, value)
 
     return result
 
@@ -176,14 +153,6 @@ def parse_markdown_matrix(
         row_index += 1
 
     return raw_labels, labels, matrix
-
-
-def similarity_to_dissimilarity_matrix(similarity_matrix: Matrix) -> Matrix:
-    """Convert legacy normalized GED similarity to diversity (0=same, 1=different)."""
-    return [
-        [round(1.0 - value, 6) if value is not None else None for value in row]
-        for row in similarity_matrix
-    ]
 
 
 def round_matrix(matrix: Matrix) -> Matrix:
@@ -372,7 +341,7 @@ def parse_ged_v2(json_path: str, loaded_experiments_data: dict) -> dict[str, Any
             markdown, "Normalized GED diversity table"
         )
 
-    graph_data = parse_graph_data(markdown, labels)
+    graph_data = parse_graph_data(markdown)
     stats = compute_mean_std_from_matrix(matrix)
 
     return {
@@ -391,50 +360,15 @@ def parse_ged_v2(json_path: str, loaded_experiments_data: dict) -> dict[str, Any
     }
 
 
-def parse_ged_legacy(md_path: str, loaded_experiments_data: dict) -> dict[str, Any]:
-    with open(md_path, encoding="utf-8") as file:
-        content = file.read()
-
-    model_id, path_experiment_type, experiment_id = extract_experiment_metadata(md_path)
-    experiment_type, generations_data = get_experiment_info(
-        loaded_experiments_data, experiment_id
-    )
-    experiment_type = experiment_type or path_experiment_type
-
-    raw_labels, labels, similarity_matrix = parse_markdown_matrix(
-        content, "Normalized GED 2D table"
-    )
-    matrix = similarity_to_dissimilarity_matrix(similarity_matrix)
-    graph_data = parse_graph_data(content, labels)
-    stats = compute_mean_std_from_matrix(matrix)
-
-    return {
-        "model_id": model_id,
-        "experiment_id": experiment_id,
-        "experiment_type": experiment_type,
-        "generations": build_generations(
-            raw_labels,
-            labels,
-            graph_data,
-            experiment_type,
-            generations_data,
-        ),
-        "ged": extract_ged_table_values(matrix, labels),
-        "ged_stats": stats,
-    }
-
-
-def discover_ged_reports(dataset_root: str) -> list[tuple[str, str]]:
-    reports: list[tuple[str, str]] = []
+def discover_ged_reports(dataset_root: str) -> list[str]:
+    reports: list[str] = []
     if not os.path.isdir(dataset_root):
         return reports
 
     for root, _, filenames in os.walk(dataset_root):
         if "ged_v2.json" in filenames:
-            reports.append(("v2", os.path.join(root, "ged_v2.json")))
-        elif "ged_wl.md" in filenames:
-            reports.append(("legacy", os.path.join(root, "ged_wl.md")))
-    reports.sort(key=lambda item: item[1])
+            reports.append(os.path.join(root, "ged_v2.json"))
+    reports.sort()
     return reports
 
 
@@ -464,12 +398,9 @@ def main() -> None:
     dataset_root = os.path.join(project_root, "public", "data", "dataset")
     output_by_model: dict[str, dict[str, Any]] = {}
 
-    for source, report_path in discover_ged_reports(dataset_root):
+    for report_path in discover_ged_reports(dataset_root):
         try:
-            if source == "v2":
-                result = parse_ged_v2(report_path, loaded_data)
-            else:
-                result = parse_ged_legacy(report_path, loaded_data)
+            result = parse_ged_v2(report_path, loaded_data)
         except (OSError, ValueError, IndexError, KeyError, TypeError) as error:
             print(f"Error processing GED {report_path}: {error}")
             continue
@@ -508,7 +439,7 @@ def main() -> None:
         model_data[mode]["number_experiments"] += 1
         model_data[f"{mode}_means"].append(stats["mean"])
         print(
-            f"Processed GED {source} for {result['experiment_id']}: "
+            f"Processed GED for {result['experiment_id']}: "
             f"{stats['mean']:.6f} ± {stats['std']:.6f}"
         )
 

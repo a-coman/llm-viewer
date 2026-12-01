@@ -8,6 +8,12 @@ from ged_to_json import get_attempt_id, get_experiment_info
 
 Matrix = list[list[float | None]]
 
+# graphdiff writes grakel_sp.md and grakel_wl.md, each with two graph variants.
+# The viewer shows the Weisfeiler-Lehman kernel on the variant where every link
+# is a node labeled by its association, the closest one to the labeled GED.
+GRAKEL_REPORT = "grakel_wl.md"
+GRAKEL_VARIANT = "associations"
+
 
 def normalize_table_label(label: str) -> str:
     """Convert GraKeL labels to the compact labels used by the GED heatmap."""
@@ -19,12 +25,22 @@ def normalize_table_label(label: str) -> str:
     return normalized
 
 
+def extract_variant_section(text: str, variant: str) -> str:
+    """Return the part of a graphdiff report that belongs to one graph variant."""
+    section_match = re.search(
+        rf"^# Variant: {re.escape(variant)}\s*\n(.*?)(?=^# |\Z)",
+        text,
+        re.DOTALL | re.MULTILINE,
+    )
+    return section_match.group(1) if section_match else ""
+
+
 def parse_markdown_matrix(
     text: str, heading: str
 ) -> tuple[list[str], list[str], Matrix]:
     """Parse an upper-triangular markdown matrix and make it symmetric."""
     table_match = re.search(
-        rf"^# {re.escape(heading)}:\s*\n(.*?)(?=\n#|\Z)",
+        rf"^#+ {re.escape(heading)}\s*\n(.*?)(?=\n#|\Z)",
         text,
         re.DOTALL | re.MULTILINE,
     )
@@ -71,17 +87,6 @@ def parse_markdown_matrix(
     return raw_labels, labels, matrix
 
 
-def kernel_to_dissimilarity(kernel_matrix: Matrix) -> Matrix:
-    """Derive the normalized GraKeL dissimilarity used by newer reports."""
-    return [
-        [
-            round(math.sqrt(max(0.0, 1.0 - value)), 6) if value is not None else None
-            for value in row
-        ]
-        for row in kernel_matrix
-    ]
-
-
 def compute_mean_std_from_matrix(matrix: Matrix) -> dict[str, float]:
     """Compute population mean/std from finite upper-triangle values."""
     pairwise_values = [
@@ -108,38 +113,33 @@ def extract_matrix_values(matrix: Matrix, labels: list[str]) -> dict[str, Any]:
     return {"rowLabels": labels, "columnLabels": labels, "values": values}
 
 
-def parse_graph_data(text: str, labels: list[str]) -> dict[str, dict[str, str]]:
-    """Parse graph inputs, supporting both current and legacy report labels."""
-    section_match = re.search(r"# Adj, edge, label\s*\n```\n(.*?)```", text, re.DOTALL)
+def parse_graph_data(text: str) -> dict[str, dict[str, str]]:
+    """Parse the labels and edges that graphdiff lists for every instance."""
+    section_match = re.search(
+        r"^# Adj, edge, label\s*\n```(?:text)?\n(.*?)```",
+        text,
+        re.DOTALL | re.MULTILINE,
+    )
     if not section_match:
         return {}
 
     section = section_match.group(1)
     patterns = {
         "adjacency": re.compile(
-            r"^Adj(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\[\[.*?\]\])",
-            re.MULTILINE,
+            r"^Adj-gen(\d+)/([a-zA-Z]+)\.soil:\s*(\[\[.*?\]\])", re.MULTILINE
         ),
         "labels": re.compile(
-            r"^Labels(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\{.*?\})",
-            re.MULTILINE,
+            r"^Labels-gen(\d+)/([a-zA-Z]+)\.soil:\s*(\{.*?\})", re.MULTILINE
         ),
         "edges": re.compile(
-            r"^Edges(\d+)(?:-([a-zA-Z]+)\.soil)?:\s*(\[.*?\])",
-            re.MULTILINE,
+            r"^Edges-gen(\d+)/([a-zA-Z]+)\.soil:\s*(\[.*?\])", re.MULTILINE
         ),
     }
 
     result: dict[str, dict[str, str]] = {}
     for field, pattern in patterns.items():
-        for number, category, value in pattern.findall(section):
-            ordinal = int(number) - 1
-            if category:
-                key = f"{category.lower()}{number}"
-            elif 0 <= ordinal < len(labels):
-                key = labels[ordinal]
-            else:
-                key = f"output{number}"
+        for generation_id, category, value in pattern.findall(section):
+            key = f"{category.lower()}{generation_id}"
             result.setdefault(key, {})[field] = value
 
     return result
@@ -239,15 +239,13 @@ def parse_grakel_markdown(
     experiment_type = experiment_type or path_experiment_type
 
     raw_labels, labels, matrix = parse_markdown_matrix(
-        content, "Normalized dissimilarity 2D table"
+        extract_variant_section(content, GRAKEL_VARIANT),
+        "Normalized dissimilarity 2D table",
     )
     if not matrix:
-        raw_labels, labels, kernel_matrix = parse_markdown_matrix(
-            content, "Kernel 2D table"
-        )
-        matrix = kernel_to_dissimilarity(kernel_matrix)
+        raise ValueError(f"no {GRAKEL_VARIANT} dissimilarity table")
 
-    graph_data = parse_graph_data(content, labels)
+    graph_data = parse_graph_data(content)
     stats = compute_mean_std_from_matrix(matrix)
 
     return {
@@ -291,9 +289,9 @@ def main() -> None:
 
     dataset_root = os.path.join(project_root, "public", "data", "dataset")
     grakel_files = [
-        os.path.join(root, "grakel.md")
+        os.path.join(root, GRAKEL_REPORT)
         for root, _, filenames in os.walk(dataset_root)
-        if "grakel.md" in filenames
+        if GRAKEL_REPORT in filenames
     ]
 
     output_by_model: dict[str, dict[str, Any]] = {}
