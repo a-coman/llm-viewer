@@ -124,15 +124,15 @@ export const METRIC_EXPLANATIONS = {
     title: "Diversity",
     description: [
       "Measures the variability of the generated instances. ",
-      "Attributes (NumericEquals, StringEquals, StringLv): It identifies how much the LLM repeats specific values versus generating unique data points across instances (100%: Diverse, 0%: Repetitive). We group all generated attributes into bags (numeric and string) and then perform pairwise comparisons between every element to obtain. ",
+      "Attributes (NumericEquals, StringEquals, StringLv): It identifies how much the LLM repeats specific values versus generating unique data points across instances (100%: Diverse, 0%: Repetitive). Values are only compared with values of the same attribute (Class.attribute, from the .use model): each numeric or String attribute with at least two values gets a pairwise score, and the scores are averaged over the attributes, each with the same weight. Attributes with fewer than two values are left out. ",
       "Structure (GED): Measures normalized Graph Edit Distance dissimilarity between instances. ",
       "Structure (GraKeL): Measures Weisfeiler-Lehman graph-kernel dissimilarity between instances, which is largely insensitive to instance size. ",
       "Distribution (Shannon): Measures the entropy and evenness (balanced distribution) of the generated enum values."
     ],
     examples: [
-      "NumericEquals = Total number of numeric attribute pairs with different values / Total number of possible pairs (n * (n - 1) / 2)",
-      "StringEquals = Total number of string attribute pairs that are NOT exactly identical / Total number of possible pairs (n * (n - 1) / 2)",
-      "StringLv = Sum of (Levenshtein Distance(a, b) / max(length(a), length(b))) for all string pairs / Total number of possible pairs (n * (n - 1) / 2)",
+      "NumericEquals = Mean over the numeric attributes of: number of value pairs of the attribute with different values / Total number of possible pairs (n * (n - 1) / 2)",
+      "StringEquals = Mean over the String attributes of: number of value pairs of the attribute that are NOT exactly identical / Total number of possible pairs (n * (n - 1) / 2)",
+      "StringLv = Mean over the String attributes of: sum of (Levenshtein Distance(a, b) / max(length(a), length(b))) for all value pairs of the attribute / Total number of possible pairs (n * (n - 1) / 2)",
       "GED = Normalized diversity D = GED / (|V_A| + |E_A| + |V_B| + |E_B|). Empty vs empty is 0. 0 = red = identical graphs; values closer to 1 = green = more structurally different. Edit operations: nodes, edges, node labels, edge labels [https://github.com/a-coman/ged]",
       "GraKeL = Normalized dissimilarity = sqrt(max(0, 1 - normalized kernel similarity)), using the Weisfeiler-Lehman subtree kernel where every link is a node labeled by its association. 0 = red = same proportions of patterns; values closer to 1 = green = more structurally different. Two graphs without links score 0 to each other and 1 to any other graph [https://github.com/a-coman/graphdiff]",
       "Shannon Enums (Active) = Entropy / log2(Number of unique literals actually generated). Measures how evenly the generated values are distributed, considering only the categories the LLM actually used.",
