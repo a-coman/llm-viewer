@@ -25,18 +25,25 @@ const { title } = Astro.props;
     border-bottom: 1px solid var(--color-border);
     flex-wrap: wrap;
     gap: 1rem;
-    min-height: 57px;
+    min-height: 3.5625rem;
   }
 
   .header-left {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
+    min-width: 0;
   }
 
   .header-right {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .header-right:empty {
+    display: none;
   }
 
   h1 {
@@ -45,16 +52,41 @@ const { title } = Astro.props;
     color: var(--color-primary);
     margin: 0;
     line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 768px) {
     .content-header {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      gap: 0.75rem;
+      min-height: 0;
+    }
+
+    /* The mobile top bar already shows the page title */
+    .header-left {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Nothing visible left in the header: collapse it */
+    .content-header:not(:has(.header-right > *)) {
+      margin: 0;
+      padding: 0;
+      border: none;
     }
 
     .header-right {
       width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
     }
   }
 </style>

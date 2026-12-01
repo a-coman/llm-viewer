@@ -87,10 +87,10 @@ const maxPromptAttempts = isCoT
       <div class="diagram-header sober-label" style="border-top: none;">
         <div class="view-selectors" data-selectors-id={uniqueId}>
           {/* Instance group */}
-          <div class="selector-group active" data-group="instance">
+          <div class="selector-group" data-group="instance">
             <button
               type="button"
-              class="group-btn active"
+              class="group-btn"
               data-group-btn="instance">Instance</button
             >
             <select class="group-select" data-select="instance">
@@ -525,6 +525,7 @@ const maxPromptAttempts = isCoT
     function setView(viewName: string, updateUrl = true) {
       const previousView = currentView;
       currentView = viewName;
+      document.documentElement.setAttribute("data-view", viewName);
 
       if (
         (viewName === "user-prompt" || viewName === "user-judge-prompt") &&
@@ -836,11 +837,13 @@ const maxPromptAttempts = isCoT
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    height: 631px;
-    max-height: 631px;
+    /* Grows with tall screens so diagrams get more room */
+    height: clamp(39.4375rem, 100dvh - 13rem, 64rem);
+    max-height: none;
   }
 
-  .diagram-section.shannon-expanded {
+  .diagram-section.shannon-expanded,
+  :global(html[data-view="shannon-graph"]) .diagram-section {
     height: auto;
     max-height: none;
     overflow: visible;
@@ -859,7 +862,7 @@ const maxPromptAttempts = isCoT
 
   .diagram-header {
     height: auto;
-    min-height: 38px;
+    min-height: 2.375rem;
     align-items: flex-start;
     padding-top: 0.4rem;
     padding-bottom: 0.4rem;
@@ -880,7 +883,7 @@ const maxPromptAttempts = isCoT
     border-radius: 0;
     overflow: hidden;
     background: var(--color-background);
-    min-height: 26px;
+    min-height: 1.625rem;
     transition: border-color 0.1s ease;
     min-width: 0;
   }
@@ -930,7 +933,6 @@ const maxPromptAttempts = isCoT
     background: var(--color-background);
     color: var(--color-secondary);
     cursor: pointer;
-    min-width: 80px;
     transition: all 0.1s ease;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -968,7 +970,7 @@ const maxPromptAttempts = isCoT
   }
 
   .selector-group [data-select="attempt"] {
-    min-width: 62px;
+    min-width: 3.875rem;
   }
 
   .selector-group[data-group="shannon"] .group-btn {
@@ -978,10 +980,11 @@ const maxPromptAttempts = isCoT
   /* Views */
   .diagram-views {
     flex: 1;
-    min-height: 500px;
+    min-height: 31.25rem;
   }
 
-  .diagram-section.shannon-expanded .diagram-views {
+  .diagram-section.shannon-expanded .diagram-views,
+  :global(html[data-view="shannon-graph"]) .diagram-views {
     min-height: 0;
   }
 
@@ -1016,43 +1019,57 @@ const maxPromptAttempts = isCoT
 
   /* Responsive */
   @media (max-width: 768px) {
-    .diagram-header {
-      padding-left: 0.6rem;
-      padding-right: 0.6rem;
+    .diagram-section {
+      /* Leave room to scroll the page past the viewer on phones */
+      height: min(39.4375rem, 72svh);
+      max-height: none;
     }
 
+    .diagram-views {
+      min-height: 0;
+    }
+
+    .diagram-header {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    /* 2-column grid: Instance | Model, then Prompt and Shannon full width */
     .view-selectors {
-      gap: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.375rem;
       width: 100%;
-      flex-direction: column;
-      align-items: stretch;
+    }
+
+    .selector-group[data-group="prompt"],
+    .selector-group[data-group="shannon"] {
+      grid-column: 1 / -1;
     }
 
     .selector-group {
-      width: 100%;
-      height: auto;
-      min-height: 28px;
-      flex-wrap: wrap;
-      overflow: visible;
+      min-height: 2.25rem;
     }
 
     .group-btn {
-      min-height: 28px;
+      min-height: 2.25rem;
+      padding: 0 0.5rem;
     }
 
     .group-select {
       flex: 1 1 0;
       min-width: 0;
-      min-height: 28px;
+      /* >= 16px avoids iOS Safari auto-zoom on focus */
+      font-size: 1rem;
     }
 
     .selector-group [data-select="attempt"] {
-      flex: 0 0 64px;
-      min-width: 64px;
+      flex: 0 0 3.5rem;
+      min-width: 3.5rem;
     }
 
     .selector-group [data-select="agent"] {
-      min-width: 110px;
+      flex: 1.4 1 0;
     }
 
     /* Shannon is a button-only group — fill full width with the button */

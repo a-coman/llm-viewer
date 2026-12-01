@@ -377,50 +377,75 @@ const isGeneration = type === "generations";
       width: 100%;
     }
 
+    /* Each row becomes a compact card: name as header, metrics as tiles */
     .data-table tbody tr {
-      display: block;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+      gap: 1px;
       width: 100%;
       box-sizing: border-box;
       border: 1px solid var(--color-border);
-      background: var(--color-background);
+      /* Shows through the 1px gaps as tile separators */
+      background: var(--color-border-light);
+    }
+
+    /* Fill the remainder of the last tile row instead of showing a gap */
+    .data-table tbody td:last-child {
+      grid-column-end: -1;
     }
 
     .data-table tbody td {
       display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
+      justify-content: center;
+      gap: 0.2rem;
+      min-width: 0;
       white-space: normal;
       word-break: break-word;
-      text-align: right;
-      border-bottom: 1px solid var(--color-border-light);
-      padding: 0.55rem 0.7rem;
+      text-align: left;
+      border-bottom: none;
+      padding: 0.45rem 0.6rem;
+      background: var(--color-background);
+      font-variant-numeric: tabular-nums;
     }
 
     .data-table tbody td::before {
       content: attr(data-label);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--color-secondary);
-      text-align: left;
-      flex: 0 0 42%;
-      max-width: 42%;
-    }
-
-    .data-table tbody td:last-child {
-      border-bottom: none;
+      opacity: 0.85;
     }
 
     .data-table .name-cell {
-      font-size: 0.78rem;
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
       font-weight: 600;
+      background: var(--color-surface);
+      padding: 0.55rem 0.7rem;
+    }
+
+    .data-table .name-cell::before {
+      display: none;
     }
 
     .data-table .name-cell a {
       color: var(--color-link);
       overflow-wrap: anywhere;
+    }
+
+    /* Make the whole name header tappable */
+    .data-table .name-cell a::after {
+      content: "›";
+      float: right;
+      margin-left: 0.5rem;
+      color: var(--color-secondary);
     }
 
     .sticky-col {

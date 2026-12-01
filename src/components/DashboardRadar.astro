@@ -46,6 +46,11 @@ const baseUrl = import.meta.env.BASE_URL;
         existingChart.dispose();
       }
       var chart = window.echarts.init(chartEl, null, { renderer: "svg" });
+      // Scale chart text with the fluid root font size (16px = 1)
+      var u =
+        parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 ||
+        1;
+      var narrow = chartEl.clientWidth < 520;
       var cardEl = chartEl.closest(".dashboard-radar-card");
       var downloadButton =
         cardEl && cardEl.querySelector("[data-radar-download]");
@@ -114,11 +119,11 @@ const baseUrl = import.meta.env.BASE_URL;
           left: "center",
           selectedMode: true,
           icon: "circle",
-          itemWidth: 10,
-          itemHeight: 10,
+          itemWidth: 10 * u,
+          itemHeight: 10 * u,
           textStyle: {
             color: "#555555",
-            fontSize: 12,
+            fontSize: 12 * u,
             fontWeight: 600,
           },
           data: radarSeries.map(function (serie) {
@@ -127,7 +132,7 @@ const baseUrl = import.meta.env.BASE_URL;
         },
         radar: {
           center: ["50%", "50%"],
-          radius: "56%",
+          radius: narrow ? "42%" : "56%",
           splitNumber: 5,
           axisName: {
             formatter: function (value, indicator) {
@@ -143,16 +148,16 @@ const baseUrl = import.meta.env.BASE_URL;
             rich: {
               label: {
                 color: "#222222",
-                fontSize: 12,
+                fontSize: (narrow ? 10 : 12) * u,
                 fontWeight: 700,
-                lineHeight: 16,
+                lineHeight: (narrow ? 13 : 16) * u,
                 align: "center",
               },
               desc: {
                 color: "#7a7a7a",
-                fontSize: 9,
+                fontSize: (narrow ? 8 : 9) * u,
                 fontWeight: 400,
-                lineHeight: 12,
+                lineHeight: (narrow ? 10 : 12) * u,
                 align: "center",
               },
             },
@@ -185,7 +190,7 @@ const baseUrl = import.meta.env.BASE_URL;
             type: "radar",
             name: "Comparison",
             symbol: "circle",
-            symbolSize: 7,
+            symbolSize: 7 * u,
             emphasis: {
               lineStyle: {
                 width: 3,
@@ -213,9 +218,11 @@ const baseUrl = import.meta.env.BASE_URL;
       });
 
       if (!chartEl.dataset.resizeBound) {
+        // Re-init (not just resize) so text sizes follow the root font size
+        var resizeTimer = null;
         var resizeHandler = function () {
-          var currentChart = window.echarts.getInstanceByDom(chartEl);
-          if (currentChart) currentChart.resize();
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(initRadarChart, 120);
         };
         window.addEventListener("resize", resizeHandler);
         chartEl.dataset.resizeBound = "true";
@@ -280,12 +287,12 @@ const baseUrl = import.meta.env.BASE_URL;
 
   .dashboard-radar-canvas {
     width: 100%;
-    height: 430px;
+    height: 26.875rem;
   }
 
   @media (max-width: 720px) {
     .dashboard-radar-canvas {
-      height: 350px;
+      height: 21.875rem;
     }
   }
 </style>

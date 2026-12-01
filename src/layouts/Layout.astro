@@ -1,7 +1,12 @@
 ---
 import "../styles/reset.css";
 import { getUrl } from "../lib/utils";
-import { QUERY_KEYS, QUERY_MODES, QUERY_VIEWS } from "../lib/constants";
+import {
+  QUERY_KEYS,
+  QUERY_MODES,
+  QUERY_VIEWS,
+  QUERY_CATEGORIES,
+} from "../lib/constants";
 ---
 
 <!doctype html>
@@ -15,30 +20,55 @@ import { QUERY_KEYS, QUERY_MODES, QUERY_VIEWS } from "../lib/constants";
     <script
       is:inline
       define:vars={{
-        queryModeKey: QUERY_KEYS.mode,
-        queryViewKey: QUERY_KEYS.view,
+        queryKeys: QUERY_KEYS,
         modeCot: QUERY_MODES.cot,
         modeSimple: QUERY_MODES.simple,
-        shannonView: QUERY_VIEWS.shannonGraph,
+        views: QUERY_VIEWS,
+        categories: Object.values(QUERY_CATEGORIES),
       }}
     >
+      // Reflect the URL state on <html> before first paint, so CSS can show
+      // the right tab / view / category immediately (no flash, no shift).
       (function () {
+        var root = document.documentElement;
+        root.classList.add("preload");
         try {
           var params = new URLSearchParams(window.location.search);
-          var type = params.get(queryModeKey);
-          var view = params.get(queryViewKey);
-          if (type === modeCot) {
-            document.documentElement.setAttribute("data-mode", modeCot);
-          } else {
-            document.documentElement.setAttribute("data-mode", modeSimple);
-          }
+          var view = params.get(queryKeys.view) || views.instanceDiagram;
+          var category = params.get(queryKeys.category);
 
-          if (view === shannonView) {
-            document.documentElement.setAttribute("data-viz", "shannon");
-          } else {
-            document.documentElement.setAttribute("data-viz", "ged");
-          }
+          root.setAttribute(
+            "data-mode",
+            params.get(queryKeys.mode) === modeCot ? modeCot : modeSimple,
+          );
+          root.setAttribute(
+            "data-viz",
+            view === views.grakelGraph
+              ? "grakel"
+              : view === views.shannonGraph
+                ? "shannon"
+                : "ged",
+          );
+          root.setAttribute(
+            "data-view",
+            /^(instance-(diagram|code)|model-(diagram|code)|(system|user)(-judge)?-prompt|shannon-graph)$/.test(view)
+              ? view
+              : views.instanceDiagram,
+          );
+          root.setAttribute(
+            "data-cat",
+            categories.indexOf(category) !== -1 ? category : categories[0],
+          );
         } catch (e) {}
+
+        // Enable transitions only once the initial state is applied
+        document.addEventListener("DOMContentLoaded", function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              root.classList.remove("preload");
+            });
+          });
+        });
       })();
     </script>
   </head>

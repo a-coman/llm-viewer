@@ -28,57 +28,78 @@ const explanation = METRIC_EXPLANATIONS[metricType];
 </span>
 
 <script>
+  function placeTooltip(container: Element) {
+    const content = container.querySelector(".tooltip-content") as HTMLElement;
+    if (!content) return;
+
+    // Reset state to measure naturally
+    content.classList.remove("is-flipped");
+    content.style.transform = "";
+
+    const margin = 8;
+    const rect = content.getBoundingClientRect();
+
+    // Vertical flip if too close to top
+    if (rect.top < margin) {
+      content.classList.add("is-flipped");
+    }
+
+    // Clamp horizontally inside the viewport (keeps the -50% centering)
+    const viewportWidth = document.documentElement.clientWidth;
+    const maxLeft = viewportWidth - margin - rect.width;
+    const targetLeft = Math.max(margin, Math.min(rect.left, maxLeft));
+    const shift = Math.round(targetLeft - rect.left);
+    if (shift) {
+      content.style.transform = `translateX(calc(-50% + ${shift}px))`;
+    }
+  }
+
   function initTooltipHandler() {
     // Single listener using delegation for efficiency and dynamic content support
     document.addEventListener("mouseover", (e) => {
-      const target = e.target as HTMLElement;
-      const container = target.closest(".tooltip-container");
+      const container = (e.target as HTMLElement).closest(".tooltip-container");
       if (!container) return;
-
-      const content = container.querySelector(
-        ".tooltip-content",
-      ) as HTMLElement;
-      if (!content) return;
 
       // Only run positioning logic once per hover
       if ((container as any)._isPositioning) return;
       (container as any)._isPositioning = true;
-
-      // Reset state to measure naturally
-      content.classList.remove("is-flipped");
-      content.style.left = "";
-      content.style.right = "";
-      content.style.transform = "";
-
-      // Measure
-      const rect = content.getBoundingClientRect();
-      const margin = 6;
-      const viewportWidth = window.innerWidth;
-
-      // Vertical flip if too close to top
-      if (rect.top < margin) {
-        content.classList.add("is-flipped");
-      }
-
-      // Horizontal shift if overflowing sides
-      if (rect.left < margin) {
-        content.style.left = "0";
-        content.style.transform = "translateX(0)";
-      } else if (rect.right > viewportWidth - margin) {
-        content.style.left = "auto";
-        content.style.right = "0";
-        content.style.transform = "translateX(0)";
-      }
+      placeTooltip(container);
     });
 
     // Reset positioning flag when mouse leaves
     document.addEventListener("mouseout", (e) => {
-      const target = e.target as HTMLElement;
-      const container = target.closest(".tooltip-container");
+      const container = (e.target as HTMLElement).closest(".tooltip-container");
       if (container) {
         (container as any)._isPositioning = false;
       }
     });
+
+    // Touch: tap the "i" to toggle the tooltip, without toggling the
+    // <details> section whose <summary> contains it. Capture phase so this
+    // runs before the summary animation handler.
+    document.addEventListener(
+      "click",
+      (e) => {
+        const target = e.target as HTMLElement;
+        const container = target.closest(".tooltip-container");
+        document
+          .querySelectorAll(".tooltip-container.is-open")
+          .forEach((el) => el !== container && el.classList.remove("is-open"));
+        if (!container) return;
+        if (!target.closest(".tooltip-icon")) {
+          // Clicks inside an open tooltip should not toggle the section
+          if (container.classList.contains("is-open")) e.stopPropagation();
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        const open = !container.classList.contains("is-open");
+        container.classList.toggle("is-open", open);
+        if (open) placeTooltip(container);
+      },
+      true,
+    );
   }
 
   // Initialize once

@@ -16,24 +16,24 @@ const metricLabel =
 const labels = data.rowLabels;
 const matrix = data.values;
 
-function getCellColor(val: number | null, i: number, j: number): string {
-  // Lower triangle (i > j) + Diagonal (i === j) -> White (Clean skip)
-  if (i >= j) {
-    return "background-color: #ffffff;";
-  }
-  if (val === null) {
-    return "background: repeating-linear-gradient(135deg, #f3f4f6, #f3f4f6 3px, #e5e7eb 3px, #e5e7eb 6px);";
-  }
+// Upper triangle only; the lower triangle + diagonal render as empty cells.
+function getCellColor(val: number | null): string | undefined {
+  if (val === null) return undefined; // striped via .cell-missing
   // Both metrics are dissimilarities: red at 0, green at 1.
   return getColor(val, 1, 0);
 }
 ---
 
-<div class="heatmap-container">
+{/*
+  Markup is kept minimal on purpose: these matrices are 30x30 and the model
+  page renders four of them, so per-cell tooltips made the page ~2MB and it
+  painted progressively. One shared tooltip per heatmap is driven by JS.
+*/}
+<div class="heatmap-container" style={`--n: ${labels.length}`}>
   {title && <h3 class="sober-label">{title}</h3>}
 
   <div class="matrix-wrapper">
-    <table class="matrix">
+    <table class="matrix" aria-label={metricLabel}>
       <colgroup>
         <col class="row-label-col" />
         {labels.map(() => <col class="data-col" />)}
@@ -55,79 +55,131 @@ function getCellColor(val: number | null, i: number, j: number): string {
           matrix.map((row, i) => (
             <tr>
               <th class="row-header">{labels[i]}</th>
-              {row.map((val, j) => (
-                <td
-                  class:list={[
-                    "cell",
-                    i >= j && "cell-skipped",
-                    i < j && val === null && "cell-missing",
-                    j === 0 && "cell-left-edge",
-                    j === labels.length - 1 && "cell-right-edge",
-                  ]}
-                  style={getCellColor(val, i, j)}
-                  data-value={val === null ? "N/A" : val.toFixed(3)}
-                  aria-label={`${metricLabel}: ${labels[i]} versus ${labels[j]} = ${val === null ? "not available" : val.toFixed(3)}`}
-                >
-                  <span class="tooltip">
-                    <span class="tooltip-comparison">
-                      {labels[i]} ↔ {labels[j]}
-                    </span>
-                    <span class="tooltip-metric">{metricLabel}</span>
-                    <span class="tooltip-value">
-                      {val === null ? "N/A" : val.toFixed(3)}
-                    </span>
-                  </span>
-                </td>
-              ))}
+              {row.map((val, j) =>
+                i >= j ? (
+                  <td class="cell cell-skipped" />
+                ) : (
+                  <td
+                    class:list={["cell", val === null && "cell-missing"]}
+                    style={getCellColor(val)}
+                    data-v={val === null ? "N/A" : val.toFixed(3)}
+                    aria-label={val === null ? "N/A" : val.toFixed(3)}
+                  />
+                ),
+              )}
             </tr>
           ))
         }
       </tbody>
     </table>
+    <div class="heatmap-tip" role="tooltip" hidden>
+      <span class="heatmap-tip-pair"></span>
+      <span class="heatmap-tip-metric">{metricLabel}</span>
+      <span class="heatmap-tip-value"></span>
+    </div>
   </div>
 </div>
 
-<style>
+<script>
+  // One delegated handler for every heatmap on the page
+  function hideTip(tip: HTMLElement | null) {
+    if (tip) tip.hidden = true;
+  }
+
+  function showTip(cell: HTMLTableCellElement) {
+    const wrapper = cell.closest(".matrix-wrapper") as HTMLElement | null;
+    const table = cell.closest("table");
+    const tip = wrapper?.querySelector(".heatmap-tip") as HTMLElement | null;
+    if (!wrapper || !table || !tip) return;
+
+    const rowLabel = cell.parentElement?.firstElementChild?.textContent?.trim();
+    const colLabel = table.tHead?.rows[0]?.cells[cell.cellIndex]?.textContent?.trim();
+    (tip.querySelector(".heatmap-tip-pair") as HTMLElement).textContent =
+      `${rowLabel} ↔ ${colLabel}`;
+    (tip.querySelector(".heatmap-tip-value") as HTMLElement).textContent =
+      cell.dataset.v || "";
+    tip.hidden = false;
+
+    // Above the cell, centered, kept inside the viewport
+    const c = cell.getBoundingClientRect();
+    const w = wrapper.getBoundingClientRect();
+    const t = tip.getBoundingClientRect();
+    const margin = 8;
+    const vw = document.documentElement.clientWidth;
+    let left = c.left + c.width / 2 - t.width / 2;
+    left = Math.max(margin, Math.min(left, vw - margin - t.width));
+    let top = c.top - t.height - 8;
+    if (top < margin) top = c.bottom + 8;
+    tip.style.left = `${left - w.left}px`;
+    tip.style.top = `${top - w.top}px`;
+  }
+
+  document.addEventListener("pointerover", (e) => {
+    const target = e.target as HTMLElement;
+    const cell = target.closest?.(".matrix .cell") as HTMLTableCellElement | null;
+    document.querySelectorAll<HTMLElement>(".heatmap-tip:not([hidden])").forEach((tip) => {
+      if (!cell || !tip.parentElement?.contains(cell)) hideTip(tip);
+    });
+    if (cell && !cell.classList.contains("cell-skipped")) showTip(cell);
+    else if (cell) hideTip(cell.closest(".matrix-wrapper")?.querySelector(".heatmap-tip") as HTMLElement);
+  });
+
+  document.addEventListener("pointerleave", () => {
+    document.querySelectorAll<HTMLElement>(".heatmap-tip").forEach(hideTip);
+  });
+
+  window.addEventListener("scroll", () => {
+    document.querySelectorAll<HTMLElement>(".heatmap-tip").forEach(hideTip);
+  }, { passive: true });
+</script>
+
+<style is:global>
+  /* Global (not scoped) so 3,600 cells don't each carry a data-astro-cid */
   .heatmap-container {
+    /* Cell size: 21px at base size, shrinks to fit narrow (mobile) columns */
+    --label-w: 4.0625rem;
+    --cell: min(1.3125rem, (100cqw - var(--label-w) - 1rem) / var(--n, 30));
+    container-type: inline-size;
     width: 100%;
     min-width: var(--column-min-width);
     display: flex;
     flex-direction: column;
-    overflow: visible; /* Allow tooltips to float outside */
+    overflow: visible;
     box-sizing: border-box;
   }
 
-  .matrix-wrapper {
-    overflow: visible; /* Prevent clipping tooltips */
+  .heatmap-container .matrix-wrapper {
+    position: relative;
+    overflow: visible;
     background: var(--color-surface);
-    padding: 0 0 1.25rem 0; /* Added padding to give it some breathing room */
+    padding: 0 0 1.25rem 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: center; /* Center the matrix within its constrained wrapper */
+    align-items: center;
   }
 
-  .matrix {
+  .heatmap-container .matrix {
     border-collapse: collapse;
     table-layout: fixed;
     border-style: hidden;
   }
 
-  .row-label-col {
-    width: 65px;
+  .heatmap-container .row-label-col {
+    width: var(--label-w);
   }
 
-  .data-col {
-    width: 21px;
+  .heatmap-container .data-col {
+    width: var(--cell);
   }
 
-  .corner-header {
+  .heatmap-container .corner-header {
     border: 1px solid var(--color-border-light);
     background: var(--color-surface);
   }
 
-  .col-header {
-    height: 65px;
+  .heatmap-container .col-header {
+    height: 4.0625rem;
     vertical-align: bottom;
     padding: 0;
     position: relative;
@@ -135,7 +187,7 @@ function getCellColor(val: number | null, i: number, j: number): string {
     background: var(--color-surface);
   }
 
-  .col-header-text {
+  .heatmap-container .col-header-text {
     writing-mode: vertical-rl;
     text-orientation: mixed;
     position: absolute;
@@ -152,7 +204,8 @@ function getCellColor(val: number | null, i: number, j: number): string {
     line-height: 1;
   }
 
-  .row-header {
+  .heatmap-container .row-header {
+    line-height: 1;
     text-align: right;
     padding: 0 0.4rem 0 0.2rem;
     font-size: 0.6rem;
@@ -163,99 +216,73 @@ function getCellColor(val: number | null, i: number, j: number): string {
     background: var(--color-surface);
   }
 
-  .cell {
+  .heatmap-container .cell {
     border: 1px solid var(--color-border-light);
-    position: relative;
     cursor: pointer;
     padding: 0;
-    height: 21px;
+    height: var(--cell);
   }
 
-  .cell-skipped {
+  .heatmap-container .cell-skipped {
     cursor: default;
+    background: #ffffff;
   }
 
-  .cell-skipped .tooltip {
-    display: none !important;
-  }
-
-  .cell-missing {
+  .heatmap-container .cell-missing {
     cursor: help;
+    background: repeating-linear-gradient(
+      135deg,
+      #f3f4f6,
+      #f3f4f6 3px,
+      #e5e7eb 3px,
+      #e5e7eb 6px
+    );
   }
 
-  .tooltip {
-    display: none;
+  .heatmap-container .cell:not(.cell-skipped):hover {
+    filter: brightness(0.95);
+    outline: 1px solid var(--color-accent);
+    outline-offset: -1px;
+  }
+
+  .heatmap-tip {
+    position: absolute;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.2rem;
-    position: absolute;
-    bottom: 125%; /* Raised a bit more to clear rotated headers better */
-    left: 50%;
-    transform: translateX(-50%);
     background: var(--color-accent);
     color: white;
     padding: 0.5rem 0.75rem;
     white-space: nowrap;
-    z-index: 10000; /* Extremely high to stay on top of other sections */
+    z-index: 10000;
     pointer-events: none;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   }
 
-  .tooltip-comparison {
+  .heatmap-tip[hidden] {
+    display: none;
+  }
+
+  .heatmap-tip-pair {
     font-size: 0.7rem;
     color: rgba(255, 255, 255, 0.8);
     font-weight: 500;
   }
 
-  .tooltip-metric {
+  .heatmap-tip-metric {
     font-size: 0.6rem;
     color: rgba(255, 255, 255, 0.68);
   }
 
-  .tooltip-value {
+  .heatmap-tip-value {
     font-size: 0.8rem;
     font-weight: 700;
   }
 
-  .cell:hover .tooltip {
-    display: flex;
-  }
-
-  .cell:hover {
-    filter: brightness(0.95);
-    z-index: 5;
-  }
-
-  .tooltip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: var(--color-accent);
-  }
-
-  /* Keep tooltips fully visible when hovering cells near table edges */
-  .cell-left-edge .tooltip {
-    left: 0;
-    transform: none;
-  }
-
-  .cell-left-edge .tooltip::after {
-    left: 10px;
-    transform: none;
-  }
-
-  .cell-right-edge .tooltip {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
-
-  .cell-right-edge .tooltip::after {
-    left: auto;
-    right: 10px;
-    transform: none;
+  @container main (max-width: 65rem) {
+    .heatmap-container {
+      min-width: 0;
+    }
   }
 </style>

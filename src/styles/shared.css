@@ -36,12 +36,26 @@
   /* Links */
   --color-link: #0066cc;
   /* Column widths */
-  --column-min-width: 780px;
+  --column-min-width: 48.75rem;
+
+  /* Layout */
+  --sidebar-width: 10rem;
+  --mobile-bar-height: 3rem;
+  --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 3px var(--color-accent);
 }
 
 html {
   scrollbar-gutter: stable;
   overflow-y: scroll;
+  /* Fluid root size: 16px up to ~1600px wide viewports, then grows so the
+     whole UI (all sizes are rem-based) scales on large/high-res screens. */
+  font-size: clamp(1rem, 0.375vw + 0.625rem, 1.375rem);
+}
+
+/* Keyboard focus, shared across interactive controls */
+:where(a, button, select, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .page-layout {
@@ -52,9 +66,11 @@ html {
 
 .main-content {
   flex: 1;
+  container: main / inline-size;
   padding: 1.5rem;
-  max-width: 1300px;
+  max-width: 100rem;
   margin: 0 auto;
+  min-width: 0;
 }
 
 /* Sections */
@@ -75,7 +91,7 @@ html {
   padding: 0 1rem;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  height: 38px;
+  height: 2.375rem;
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -193,7 +209,11 @@ details.is-animating.closing > *:not(summary) {
 /* Content Grid */
 .content-grid {
   display: grid;
-  grid-template-columns: calc(var(--column-min-width) + 2px) minmax(0, 1fr);
+  /* Same 70/30 split on model and generation pages, so switching between
+     "All" and a generation does not shift the layout */
+  grid-template-columns:
+    minmax(calc(var(--column-min-width) + 2px), 7fr)
+    minmax(0, 3fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
   align-items: start;
@@ -212,8 +232,16 @@ details.is-animating.closing > *:not(summary) {
   overflow: clip; /* clip content that bleeds during animation */
 }
 
-@media (max-width: 1024px) {
-  .content-grid > .section {
+/* Single column when the main area is too narrow for viewer + metrics.
+   Container query (not media) so it tracks the real content width. */
+@container main (max-width: 65rem) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-grid > .section,
+  .content-grid .viz-panel,
+  .content-grid .shannon-container {
     min-width: 0;
   }
 }
@@ -372,7 +400,7 @@ details.is-animating.closing > *:not(summary) {
   font-size: 0.75rem;
   color: var(--color-text-muted);
   margin-top: 0.5rem;
-  max-width: 500px;
+  max-width: 31.25rem;
   line-height: 1.4;
 }
 
@@ -448,7 +476,7 @@ details.is-animating.closing > *:not(summary) {
 }
 
 .viz-btn {
-  height: 26px;
+  height: 1.625rem;
   padding: 0 0.625rem;
   font-size: 0.65rem;
   font-weight: 600;
@@ -492,7 +520,7 @@ details.is-animating.closing > *:not(summary) {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  min-height: 320px;
+  min-height: 20rem;
   min-width: var(--column-min-width);
   box-sizing: border-box;
 }
@@ -528,7 +556,7 @@ details.is-animating.closing > *:not(summary) {
 }
 
 .bar-chart-shell {
-  --bar-track-height: 150px;
+  --bar-track-height: 9.375rem;
   --bar-label-gap: 0.25rem;
   --bar-label-size: 0.7rem;
   --bar-label-line-height: 1;
@@ -538,10 +566,10 @@ details.is-animating.closing > *:not(summary) {
   );
 
   display: grid;
-  grid-template-columns: 34px 1fr;
+  grid-template-columns: 2.125rem 1fr;
   gap: 0.5rem;
   align-items: end;
-  min-height: 230px;
+  min-height: 14.375rem;
   padding: 0 0.75rem 0.75rem;
 }
 
@@ -578,7 +606,7 @@ details.is-animating.closing > *:not(summary) {
 .bar-chart {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
   gap: 0.5rem;
   align-items: end;
 }
@@ -628,7 +656,7 @@ details.is-animating.closing > *:not(summary) {
 .bar-track {
   height: var(--bar-track-height);
   width: 100%;
-  max-width: 56px;
+  max-width: 3.5rem;
   background: transparent;
   border: none;
   position: relative;
@@ -665,8 +693,8 @@ details.is-animating.closing > *:not(summary) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   border-radius: 100%;
   border: 1px solid var(--color-secondary);
   background: var(--color-background);
@@ -692,7 +720,7 @@ details.is-animating.closing > *:not(summary) {
   bottom: calc(100% + 0.5rem);
   transform: translateX(-50%);
   width: max-content;
-  max-width: 400px;
+  max-width: min(25rem, calc(100vw - 2rem));
   padding: 0.75rem;
   background: var(--color-background);
   border: 1px solid var(--color-border);
@@ -705,9 +733,19 @@ details.is-animating.closing > *:not(summary) {
   transition: opacity 0.15s ease;
 }
 
-.tooltip-container:hover .tooltip-content {
+.tooltip-container:hover .tooltip-content,
+.tooltip-container.is-open .tooltip-content {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Long explanations scroll instead of running off small screens */
+@media (max-width: 768px) {
+  .tooltip-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .tooltip-content.is-flipped {
@@ -748,12 +786,6 @@ details.is-animating.closing > *:not(summary) {
 
 /* Responsive */
 
-@media (max-width: 900px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 768px) {
   .page-layout {
     flex-direction: column;
@@ -767,8 +799,33 @@ details.is-animating.closing > *:not(summary) {
     box-sizing: border-box;
   }
 
+  /* Lock page scroll while the mobile nav drawer is open */
+  html.drawer-open {
+    overflow: hidden;
+  }
+
+  /* Category tabs: one swipeable row instead of wrapping */
   .category-tabs {
-    flex-wrap: wrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-tab {
+    flex: 1 0 auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .sober-header {
+    padding: 0 0.75rem;
+  }
+
+  summary.sober-label::after,
+  summary.sober-header::after {
+    right: 0.75rem;
   }
 
   .shannon-subtitle {
@@ -777,11 +834,11 @@ details.is-animating.closing > *:not(summary) {
   }
 
   .bar-chart {
-    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
   }
 
   .bar-chart-shell {
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: 1.875rem 1fr;
   }
 }
 
@@ -878,19 +935,93 @@ html[data-mode] .nav-link.active {
   color: #ffffff !important;
 }
 
-/* Viz (GED/Shannon) Mode Overrides */
-html[data-viz="ged"] [data-viz-content="ged"] {
-  display: block !important;
+/*
+  URL state -> first paint.
+  The <head> script in Layout.astro copies the URL query to attributes on
+  <html> (data-mode, data-viz, data-view, data-cat) before anything renders.
+  These rules derive what is visible/highlighted from those attributes, so the
+  first painted frame is already the final state; JS keeps them in sync on
+  user interaction.
+*/
+
+/* No transitions/animations while the initial state is being applied */
+html.preload *,
+html.preload *::before,
+html.preload *::after {
+  transition: none !important;
+  animation: none !important;
 }
 
-html[data-viz="ged"] [data-viz-content="shannon"] {
+/* Model page: GED / GraKeL / Shannon panel + switch buttons */
+html[data-viz] [data-viz-content] {
   display: none !important;
 }
 
-html[data-viz="shannon"] [data-viz-content="ged"] {
-  display: none !important;
-}
-
+html[data-viz="ged"] [data-viz-content="ged"],
+html[data-viz="grakel"] [data-viz-content="grakel"],
 html[data-viz="shannon"] [data-viz-content="shannon"] {
   display: block !important;
+}
+
+html[data-viz="ged"] .viz-btn[data-viz-target="ged"],
+html[data-viz="grakel"] .viz-btn[data-viz-target="grakel"],
+html[data-viz="shannon"] .viz-btn[data-viz-target="shannon"] {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+/* Generation page: active viewer panel */
+html[data-view] .diagram-views > [data-view-content] {
+  display: none;
+}
+
+html[data-view="instance-diagram"] .diagram-views > [data-view-content="instance-diagram"],
+html[data-view="instance-code"] .diagram-views > [data-view-content="instance-code"],
+html[data-view="model-diagram"] .diagram-views > [data-view-content="model-diagram"],
+html[data-view="model-code"] .diagram-views > [data-view-content="model-code"],
+html[data-view="system-prompt"] .diagram-views > [data-view-content="system-prompt"],
+html[data-view="user-prompt"] .diagram-views > [data-view-content="user-prompt"],
+html[data-view="system-judge-prompt"] .diagram-views > [data-view-content="system-judge-prompt"],
+html[data-view="user-judge-prompt"] .diagram-views > [data-view-content="user-judge-prompt"],
+html[data-view="shannon-graph"] .diagram-views > [data-view-content="shannon-graph"] {
+  display: block;
+}
+
+/* CoT category panels + tabs */
+html[data-mode="cot"] .cat-content {
+  display: none;
+}
+
+html[data-mode="cot"][data-cat="baseline"] .cat-content[data-cat-content="baseline"],
+html[data-mode="cot"][data-cat="boundary"] .cat-content[data-cat-content="boundary"],
+html[data-mode="cot"][data-cat="complex"] .cat-content[data-cat-content="complex"],
+html[data-mode="cot"][data-cat="edge"] .cat-content[data-cat-content="edge"],
+html[data-mode="cot"][data-cat="invalid"] .cat-content[data-cat-content="invalid"] {
+  display: block;
+}
+
+html[data-cat="baseline"] .cat-tab[data-cat="baseline"],
+html[data-cat="boundary"] .cat-tab[data-cat="boundary"],
+html[data-cat="complex"] .cat-tab[data-cat="complex"],
+html[data-cat="edge"] .cat-tab[data-cat="edge"],
+html[data-cat="invalid"] .cat-tab[data-cat="invalid"] {
+  background: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Generation page: highlighted selector group follows data-view */
+html[data-view^="instance-"] .group-btn[data-group-btn="instance"],
+html[data-view^="model-"] .group-btn[data-group-btn="model"],
+html[data-view$="-prompt"] .group-btn[data-group-btn="prompt"],
+html[data-view="shannon-graph"] .group-btn[data-group-btn="shannon"] {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+html[data-view^="instance-"] .selector-group[data-group="instance"],
+html[data-view^="model-"] .selector-group[data-group="model"],
+html[data-view$="-prompt"] .selector-group[data-group="prompt"],
+html[data-view="shannon-graph"] .selector-group[data-group="shannon"] {
+  border-color: var(--color-accent);
 }

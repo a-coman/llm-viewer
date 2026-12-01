@@ -17,9 +17,61 @@ const baseUrl = import.meta.env.BASE_URL;
 
 {
   available ? (
-    <div class="pdf-container" style={`height: ${height};`} data-src={src}>
+    <div
+      class="pdf-container"
+      style={`height: ${height};`}
+      data-src={src}
+      data-title={title}
+    >
       <div class="pdf-world">
         <canvas class="pdf-canvas" />
+      </div>
+      <div class="pdf-loading" aria-hidden="true">Loading…</div>
+      <div class="pdf-toolbar" role="toolbar" aria-label={`${title} controls`}>
+        <button
+          type="button"
+          class="pdf-tool"
+          data-action="zoom-out"
+          aria-label="Zoom out"
+          title="Zoom out"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+        <button
+          type="button"
+          class="pdf-tool"
+          data-action="zoom-in"
+          aria-label="Zoom in"
+          title="Zoom in"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"
+            ><path d="M3 8h10M8 3v10" /></svg
+          >
+        </button>
+        <button
+          type="button"
+          class="pdf-tool pdf-tool-text"
+          data-action="fit"
+          aria-label="Fit whole diagram"
+          title="Fit whole diagram"
+        >
+          Fit
+        </button>
+        <button
+          type="button"
+          class="pdf-tool"
+          data-action="fullscreen"
+          aria-label="Full screen"
+          aria-pressed="false"
+          title="Full screen"
+        >
+          <svg class="icon-expand" viewBox="0 0 16 16" aria-hidden="true"
+            ><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg
+          >
+          <svg class="icon-collapse" viewBox="0 0 16 16" aria-hidden="true"
+            ><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" /></svg
+          >
+        </button>
       </div>
     </div>
   ) : (
@@ -35,25 +87,38 @@ const baseUrl = import.meta.env.BASE_URL;
 
   pdfjsLib.GlobalWorkerOptions.workerSrc = `${baseUrl}vendor/pdf.worker.min.mjs`;
 
+  // Canvas limits: iOS Safari refuses canvases above ~16.7M pixels, and
+  // phones have little canvas memory overall, so stay well under there.
+  const IS_COARSE = window.matchMedia("(pointer: coarse)").matches;
+  const MAX_CANVAS_PIXELS = IS_COARSE ? 8_000_000 : 16_000_000;
+  const MAX_CANVAS_SIDE = 16_384;
+  const DOUBLE_TAP_MS = 300;
+
   class PdfViewer {
     constructor(container) {
       this.container = container;
       this.world = container.querySelector(".pdf-world");
       this.canvas = container.querySelector(".pdf-canvas");
-      this.ctx = this.canvas.getContext("2d");
+      this.toolbar = container.querySelector(".pdf-toolbar");
       this.url = container.dataset.src || "";
 
+      // World units are PDF points; `scale` maps points to CSS pixels.
+      this.page = null;
+      this.pageW = 0;
+      this.pageH = 0;
+      this.renderScale = 0;
+      this.renderTask = null;
+      this.renderTimer = null;
+
       this.scale = 1;
-      this.contentScale = 2.0;
       this.posX = 0;
       this.posY = 0;
-      this.isDragging = false;
-      this.startX = 0;
-      this.startY = 0;
+      this.interacted = false;
+      this.lastSize = { w: 0, h: 0 };
 
-      this._hasFit = false;
-      this._fitRetryTimer = null;
-      this._resizeObserver = null;
+      this.pointers = new Map();
+      this.gesture = null;
+      this.lastTap = { t: 0, x: 0, y: 0 };
 
       this.setupObserver();
     }
@@ -72,70 +137,23 @@ const baseUrl = import.meta.env.BASE_URL;
       observer.observe(this.container);
     }
 
-    scheduleFit() {
-      if (this._fitRetryTimer) return;
-      this._fitRetryTimer = window.setTimeout(() => {
-        this._fitRetryTimer = null;
-        this.fitToContainer();
-      }, 50);
-    }
-
-    fitToContainer() {
-      const containerRect = this.container.getBoundingClientRect();
-
-      if (containerRect.width === 0 || containerRect.height === 0) {
-        this.scheduleFit();
-        return;
-      }
-
-      const effectiveWidth = this.canvas.width;
-      const effectiveHeight = this.canvas.height;
-      if (!effectiveWidth || !effectiveHeight) {
-        this.scheduleFit();
-        return;
-      }
-
-      const scaleX = containerRect.width / effectiveWidth;
-      const scaleY = containerRect.height / effectiveHeight;
-      const fitScale = Math.min(scaleX, scaleY) * 2;
-
-      if (this._hasFit && (this.isDragging || this.scale !== fitScale)) {
-        return;
-      }
-
-      this.scale = fitScale;
-      const scaledWidth = effectiveWidth * this.scale;
-      const scaledHeight = effectiveHeight * this.scale;
-      this.posX = (containerRect.width - scaledWidth) / 2;
-      this.posY = (containerRect.height - scaledHeight) / 2;
-
-      this._hasFit = true;
-      this.updateTransform();
-    }
-
     async init() {
       try {
-        const loadingTask = pdfjsLib.getDocument(this.url);
-        const pdf = await loadingTask.promise;
-        const page = await pdf.getPage(1);
+        const pdf = await pdfjsLib.getDocument(this.url).promise;
+        this.page = await pdf.getPage(1);
 
-        const viewport = page.getViewport({ scale: this.contentScale });
+        const viewport = this.page.getViewport({ scale: 1 });
+        this.pageW = viewport.width;
+        this.pageH = viewport.height;
+        this.canvas.style.width = `${this.pageW}px`;
+        this.canvas.style.height = `${this.pageH}px`;
 
-        this.canvas.height = viewport.height;
-        this.canvas.width = viewport.width;
+        this.applyDefaultView();
+        await this.render();
+        this.container.classList.add("is-ready");
 
-        const renderContext = {
-          canvasContext: this.ctx,
-          canvas: this.canvas,
-          viewport: viewport,
-        };
-
-        await page.render(renderContext).promise;
-
-        this.fitToContainer();
-
-        this._resizeObserver = new ResizeObserver(() => this.fitToContainer());
-        this._resizeObserver.observe(this.container);
+        const resizeObserver = new ResizeObserver(() => this.onResize());
+        resizeObserver.observe(this.container);
 
         this.addEventListeners();
       } catch (error) {
@@ -149,71 +167,337 @@ const baseUrl = import.meta.env.BASE_URL;
       }
     }
 
-    addEventListeners() {
-      const getEventPos = (e) => {
-        const rect = this.container.getBoundingClientRect();
-        return {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-        };
-      };
+    size() {
+      const rect = this.container.getBoundingClientRect();
+      return { w: rect.width, h: rect.height };
+    }
 
-      this.container.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        this.isDragging = true;
-        const { x, y } = getEventPos(e);
-        this.startX = x - this.posX;
-        this.startY = y - this.posY;
-        this.container.style.cursor = "grabbing";
-      });
+    containScale() {
+      const { w, h } = this.size();
+      if (!w || !h || !this.pageW || !this.pageH) return 0;
+      return Math.min(w / this.pageW, h / this.pageH);
+    }
 
-      window.addEventListener("mousemove", (e) => {
-        if (!this.isDragging) return;
-        e.preventDefault();
-        const rect = this.container.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    clampScale(scale) {
+      const contain = this.containScale() || 1;
+      const min = Math.min(contain * 0.5, 0.05);
+      const max = Math.max(contain * 40, 12);
+      return Math.min(Math.max(scale, min), max);
+    }
 
-        this.posX = x - this.startX;
-        this.posY = y - this.startY;
+    // Initial view: twice the "contain" size, centered (wide object diagrams
+    // are unreadable when fully fitted). On narrow boxes (phones) that is
+    // still tiny, so allow up to 60% size as long as the height fits.
+    applyDefaultView() {
+      const { h } = this.size();
+      const heightFit = this.pageH ? (h / this.pageH) * 0.9 : 0;
+      const scale = Math.max(this.containScale() * 2, Math.min(heightFit, 0.6));
+      this.setCentered(scale);
+      this.interacted = false;
+    }
+
+    // Whole diagram visible, with a small margin
+    fitAll() {
+      this.setCentered(this.containScale() * 0.95);
+      this.interacted = true;
+    }
+
+    setCentered(scale) {
+      const { w, h } = this.size();
+      if (!w || !h || !scale) return;
+      this.scale = scale;
+      this.posX = (w - this.pageW * scale) / 2;
+      this.posY = (h - this.pageH * scale) / 2;
+      this.lastSize = { w, h };
+      this.updateTransform();
+    }
+
+    onResize() {
+      const { w, h } = this.size();
+      if (!w || !h) return;
+      if (!this.interacted) {
+        this.applyDefaultView();
+      } else {
+        // Keep the same point in the middle when the box changes size
+        this.posX += (w - this.lastSize.w) / 2;
+        this.posY += (h - this.lastSize.h) / 2;
+        this.lastSize = { w, h };
         this.updateTransform();
-      });
+      }
+    }
 
-      window.addEventListener("mouseup", () => {
-        this.isDragging = false;
-        this.container.style.cursor = "grab";
-      });
+    zoomAt(x, y, nextScale) {
+      const newScale = this.clampScale(nextScale);
+      const worldX = (x - this.posX) / this.scale;
+      const worldY = (y - this.posY) / this.scale;
+      this.posX = x - worldX * newScale;
+      this.posY = y - worldY * newScale;
+      this.scale = newScale;
+      this.interacted = true;
+      this.updateTransform();
+    }
 
-      this.container.addEventListener(
-        "wheel",
-        (e) => {
-          e.preventDefault();
-          const { x: mouseX, y: mouseY } = getEventPos(e);
-
-          const zoomIntensity = 0.1;
-          const delta =
-            e.deltaY < 0 ? 1 + zoomIntensity : 1 / (1 + zoomIntensity);
-
-          const oldScale = this.scale;
-          let newScale = oldScale * delta;
-          newScale = Math.min(Math.max(0.1, newScale), 5);
-
-          const worldX = (mouseX - this.posX) / oldScale;
-          const worldY = (mouseY - this.posY) / oldScale;
-
-          this.posX = mouseX - worldX * newScale;
-          this.posY = mouseY - worldY * newScale;
-          this.scale = newScale;
-
-          this.updateTransform();
-        },
-        { passive: false },
-      );
+    zoomCenter(factor) {
+      const { w, h } = this.size();
+      this.world.classList.add("is-animating");
+      this.zoomAt(w / 2, h / 2, this.scale * factor);
+      window.setTimeout(() => this.world.classList.remove("is-animating"), 160);
     }
 
     updateTransform() {
       this.world.style.transform = `translate(${this.posX}px, ${this.posY}px) scale(${this.scale})`;
+      this.scheduleRender();
     }
+
+    // ---- Rendering: re-render sharper when zoomed in / on HiDPI screens ----
+
+    targetRenderScale() {
+      const dpr = window.devicePixelRatio || 1;
+      let target = Math.max(this.scale * dpr, 2);
+      const byArea = Math.sqrt(MAX_CANVAS_PIXELS / (this.pageW * this.pageH));
+      const bySide = MAX_CANVAS_SIDE / Math.max(this.pageW, this.pageH);
+      return Math.min(target, byArea, bySide);
+    }
+
+    scheduleRender() {
+      if (!this.page) return;
+      window.clearTimeout(this.renderTimer);
+      this.renderTimer = window.setTimeout(() => {
+        const target = this.targetRenderScale();
+        // Only re-render when clearly sharper (or much smaller to free memory)
+        if (target > this.renderScale * 1.25 || target < this.renderScale / 3) {
+          this.render(target);
+        }
+      }, 180);
+    }
+
+    async render(scale = this.targetRenderScale()) {
+      if (!this.page) return;
+      this.renderTask?.cancel();
+
+      const viewport = this.page.getViewport({ scale });
+      const next = document.createElement("canvas");
+      next.className = "pdf-canvas";
+      next.width = Math.floor(viewport.width);
+      next.height = Math.floor(viewport.height);
+      next.style.width = `${this.pageW}px`;
+      next.style.height = `${this.pageH}px`;
+
+      const task = this.page.render({
+        canvasContext: next.getContext("2d"),
+        canvas: next,
+        viewport,
+      });
+      this.renderTask = task;
+
+      try {
+        await task.promise;
+      } catch (e) {
+        if (e?.name === "RenderingCancelledException") return;
+        throw e;
+      }
+      if (this.renderTask !== task) return;
+
+      // Swap only once fully drawn, so zooming never flashes blank
+      this.canvas.replaceWith(next);
+      this.canvas.width = 0;
+      this.canvas.height = 0;
+      this.canvas = next;
+      this.renderScale = scale;
+      this.renderTask = null;
+    }
+
+    // ---- Full screen (CSS overlay, works on iOS Safari too) ----
+
+    toggleFullscreen(force) {
+      const on = force ?? !this.container.classList.contains("is-fullscreen");
+      if (on === this.container.classList.contains("is-fullscreen")) return;
+      // Ancestors use container queries (layout containment), which would
+      // trap position: fixed, so park the viewer on <body> while full screen.
+      if (on) {
+        this.placeholder = document.createComment("pdf-fullscreen");
+        this.container.before(this.placeholder);
+        document.body.append(this.container);
+      } else if (this.placeholder) {
+        this.placeholder.replaceWith(this.container);
+        this.placeholder = null;
+      }
+      this.container.classList.toggle("is-fullscreen", on);
+      document.documentElement.classList.toggle("pdf-fullscreen-open", on);
+      const btn = this.toolbar?.querySelector('[data-action="fullscreen"]');
+      btn?.setAttribute("aria-pressed", String(on));
+      btn?.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+      btn?.setAttribute("title", on ? "Exit full screen (Esc)" : "Full screen");
+      if (on) this.container.focus({ preventScroll: true });
+    }
+
+    // ---- Input ----
+
+    addEventListeners() {
+      const container = this.container;
+      container.tabIndex = 0;
+
+      const localPos = (e) => {
+        const rect = container.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      };
+
+      const startGesture = () => {
+        const pts = [...this.pointers.values()];
+        if (pts.length === 1) {
+          this.gesture = {
+            type: "pan",
+            startX: pts[0].x - this.posX,
+            startY: pts[0].y - this.posY,
+          };
+        } else if (pts.length >= 2) {
+          const [a, b] = pts;
+          this.gesture = {
+            type: "pinch",
+            dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+            midX: (a.x + b.x) / 2,
+            midY: (a.y + b.y) / 2,
+            scale: this.scale,
+            posX: this.posX,
+            posY: this.posY,
+          };
+        }
+      };
+
+      this.toolbar?.addEventListener("pointerdown", (e) => e.stopPropagation());
+      this.toolbar?.addEventListener("dblclick", (e) => e.stopPropagation());
+      this.toolbar?.addEventListener("click", (e) => {
+        const action = e.target.closest("[data-action]")?.dataset.action;
+        if (action === "zoom-in") this.zoomCenter(1.4);
+        else if (action === "zoom-out") this.zoomCenter(1 / 1.4);
+        else if (action === "fit") this.fitAll();
+        else if (action === "fullscreen") this.toggleFullscreen();
+      });
+
+      container.addEventListener("pointerdown", (e) => {
+        this.lastPointerType = e.pointerType;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        try {
+          container.setPointerCapture(e.pointerId);
+        } catch {}
+        this.pointers.set(e.pointerId, localPos(e));
+        container.classList.add("is-dragging");
+
+        // Double tap to zoom in (touch). Mouse uses dblclick below.
+        if (e.pointerType !== "mouse" && this.pointers.size === 1) {
+          const p = localPos(e);
+          const now = performance.now();
+          if (
+            now - this.lastTap.t < DOUBLE_TAP_MS &&
+            Math.hypot(p.x - this.lastTap.x, p.y - this.lastTap.y) < 30
+          ) {
+            this.zoomAt(p.x, p.y, this.scale * 2);
+            this.lastTap.t = 0;
+          } else {
+            this.lastTap = { t: now, x: p.x, y: p.y };
+          }
+        }
+        startGesture();
+      });
+
+      container.addEventListener("pointermove", (e) => {
+        if (!this.pointers.has(e.pointerId)) return;
+        this.pointers.set(e.pointerId, localPos(e));
+        const g = this.gesture;
+        if (!g) return;
+
+        if (g.type === "pan") {
+          const p = this.pointers.get(e.pointerId);
+          this.posX = p.x - g.startX;
+          this.posY = p.y - g.startY;
+        } else {
+          const [a, b] = [...this.pointers.values()];
+          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const midX = (a.x + b.x) / 2;
+          const midY = (a.y + b.y) / 2;
+          const newScale = this.clampScale((g.scale * dist) / g.dist);
+          // Keep the world point under the initial midpoint under the fingers
+          const worldX = (g.midX - g.posX) / g.scale;
+          const worldY = (g.midY - g.posY) / g.scale;
+          this.scale = newScale;
+          this.posX = midX - worldX * newScale;
+          this.posY = midY - worldY * newScale;
+        }
+        this.interacted = true;
+        this.updateTransform();
+      });
+
+      const endPointer = (e) => {
+        if (!this.pointers.has(e.pointerId)) return;
+        this.pointers.delete(e.pointerId);
+        if (this.pointers.size === 0) {
+          this.gesture = null;
+          container.classList.remove("is-dragging");
+        } else {
+          startGesture();
+        }
+      };
+      container.addEventListener("pointerup", endPointer);
+      container.addEventListener("pointercancel", endPointer);
+      container.addEventListener("lostpointercapture", endPointer);
+
+      container.addEventListener("dblclick", (e) => {
+        // Touch double taps are handled in pointerdown
+        if (this.lastPointerType && this.lastPointerType !== "mouse") return;
+        const { x, y } = localPos(e);
+        this.zoomAt(x, y, this.scale * (e.shiftKey ? 0.5 : 2));
+      });
+
+      container.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          const { x, y } = localPos(e);
+          // Smooth for trackpads (small deltas, ctrl = pinch), ~10%/notch for mice
+          let delta = e.deltaY;
+          if (e.deltaMode === 1) delta *= 16;
+          else if (e.deltaMode === 2) delta *= 400;
+          const k = e.ctrlKey ? 0.01 : 0.0015;
+          const factor = Math.exp(Math.max(-0.5, Math.min(0.5, -delta * k)));
+          this.zoomAt(x, y, this.scale * factor);
+        },
+        { passive: false },
+      );
+
+      container.addEventListener("keydown", (e) => {
+        const step = 40;
+        let handled = true;
+        if (e.key === "+" || e.key === "=") this.zoomCenter(1.25);
+        else if (e.key === "-" || e.key === "_") this.zoomCenter(0.8);
+        else if (e.key === "0") this.fitAll();
+        else if (e.key === "f" || e.key === "F") this.toggleFullscreen();
+        else if (e.key === "Escape" && container.classList.contains("is-fullscreen"))
+          this.toggleFullscreen(false);
+        else if (e.key.startsWith("Arrow")) {
+          if (e.key === "ArrowLeft") this.posX += step;
+          if (e.key === "ArrowRight") this.posX -= step;
+          if (e.key === "ArrowUp") this.posY += step;
+          if (e.key === "ArrowDown") this.posY -= step;
+          this.interacted = true;
+          this.updateTransform();
+        } else handled = false;
+        if (handled) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+    }
+  }
+
+  // Escape closes any full-screen viewer, wherever focus is
+  if (!window.__pdfEscBound) {
+    window.__pdfEscBound = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".pdf-container.is-fullscreen").forEach((el) => {
+        el._pdfViewer?.toggleFullscreen(false);
+      });
+    });
   }
 
   document.querySelectorAll(".pdf-container").forEach((el) => {
@@ -231,6 +515,18 @@ const baseUrl = import.meta.env.BASE_URL;
     width: 100%;
     height: 100%;
     min-height: 0;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+  }
+
+  .pdf-container.is-dragging {
+    cursor: grabbing;
+  }
+
+  .pdf-container:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 
   .pdf-world {
@@ -242,8 +538,138 @@ const baseUrl = import.meta.env.BASE_URL;
     user-select: none;
   }
 
-  .pdf-canvas {
+  .pdf-world.is-animating {
+    transition: transform 0.15s ease-out;
+  }
+
+  .pdf-world :global(.pdf-canvas) {
     display: block;
     background: white;
+  }
+
+  .pdf-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .pdf-container.is-ready .pdf-loading {
+    display: none;
+  }
+
+  /* Toolbar: same sober square-button language as the rest of the UI */
+  .pdf-toolbar {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: flex;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 2;
+    cursor: default;
+  }
+
+  .pdf-container:not(.is-ready) .pdf-toolbar {
+    display: none;
+  }
+
+  .pdf-tool {
+    width: 1.875rem;
+    height: 1.875rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: var(--color-background);
+    color: var(--color-secondary);
+    border: 1px solid transparent;
+    border-right-color: var(--color-border-light);
+    cursor: pointer;
+    transition: all 0.1s ease;
+  }
+
+  .pdf-tool:last-child {
+    border-right-color: transparent;
+  }
+
+  .pdf-tool:hover {
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    background: var(--color-surface);
+  }
+
+  .pdf-tool[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .pdf-tool-text {
+    width: auto;
+    padding: 0 0.5rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  .pdf-tool svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: square;
+  }
+
+  .pdf-tool .icon-collapse,
+  .pdf-container.is-fullscreen .pdf-tool .icon-expand {
+    display: none;
+  }
+
+  .pdf-container.is-fullscreen .pdf-tool .icon-collapse {
+    display: block;
+  }
+
+  /* Full screen overlay */
+  .pdf-container.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 1000;
+  }
+
+  .pdf-container.is-fullscreen .pdf-toolbar {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  :global(html.pdf-fullscreen-open) {
+    overflow: hidden;
+  }
+
+  @media (pointer: coarse) {
+    .pdf-tool {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .pdf-tool-text {
+      width: auto;
+      padding: 0 0.75rem;
+    }
+
+    .pdf-tool svg {
+      width: 1rem;
+      height: 1rem;
+    }
   }
 </style>

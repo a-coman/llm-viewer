@@ -62,7 +62,7 @@ const modelPanelSections = {
               <div class="diagram-header sober-label">
                 <div class="viz-switch" data-viz-switch>
                   <button
-                    class="viz-btn active"
+                    class="viz-btn"
                     data-viz-target="ged"
                     type="button"
                   >
@@ -85,7 +85,7 @@ const modelPanelSections = {
                 </div>
               </div>
 
-              <div class="viz-panel active" data-viz-content="ged">
+              <div class="viz-panel" data-viz-content="ged">
                 {simpleData?.gedHeatmap ? (
                   <GedHeatmap data={simpleData.gedHeatmap} />
                 ) : (
@@ -157,7 +157,7 @@ const modelPanelSections = {
               <div class="diagram-header sober-label">
                 <div class="viz-switch" data-viz-switch>
                   <button
-                    class="viz-btn active"
+                    class="viz-btn"
                     data-viz-target="ged"
                     type="button"
                   >
@@ -180,7 +180,7 @@ const modelPanelSections = {
                 </div>
               </div>
 
-              <div class="viz-panel active" data-viz-content="ged">
+              <div class="viz-panel" data-viz-content="ged">
                 {cotData?.gedHeatmap ? (
                   <GedHeatmap data={cotData.gedHeatmap} />
                 ) : (
@@ -340,16 +340,6 @@ const modelPanelSections = {
 </script>
 
 <style>
-  .content-grid {
-    grid-template-columns: max-content 1fr;
-  }
-
-  @media (max-width: 1024px) {
-    .content-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .content-grid > * {
     height: auto;
   }
