@@ -406,11 +406,23 @@ const maxPromptAttempts = isCoT
 
 <script>
   import { QUERY_VIEWS } from "../lib/constants";
-  import { getViewerState, applyViewerQueryToUrl } from "../lib/query";
+  import {
+    getViewerState,
+    applyViewerQueryToUrl,
+    QUERY_DEFAULTS,
+  } from "../lib/query";
+
+  // Views from other pages (e.g. grakel-graph on the "All" page) have no
+  // panel here, so fall back to the default view instead of showing nothing.
+  function resolveView(view: string): string {
+    return document.querySelector(`[data-view-content="${view}"]`)
+      ? view
+      : QUERY_DEFAULTS.view;
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     const initialState = getViewerState(window.location.search);
-    const initialView = initialState.view;
+    const initialView = resolveView(initialState.view);
     const initialAgent = initialState.agent;
     let currentView = initialView;
     let currentAgent = initialAgent;
@@ -642,7 +654,7 @@ const maxPromptAttempts = isCoT
     // When outer navigation changes (mode/category), re-default to latest attempt
     window.addEventListener("sync-gen-view", () => {
       const nextState = getViewerState(window.location.search);
-      setView(nextState.view, false);
+      setView(resolveView(nextState.view), false);
       setAgent(nextState.agent, false);
       currentAttempt = "";
       syncAttemptSelector();
@@ -666,12 +678,11 @@ const maxPromptAttempts = isCoT
       try {
         const params = new URLSearchParams(window.location.search);
         const requestedView = params.get(queryViewKey) || defaultView;
-        const hasShannon =
-          document.querySelector('[data-group="shannon"]') !== null;
-        const view =
-          requestedView === shannonView && !hasShannon
-            ? defaultView
-            : requestedView;
+        const view = document.querySelector(
+          `[data-view-content="${requestedView}"]`,
+        )
+          ? requestedView
+          : defaultView;
 
         const shannonExpanded = view === shannonView;
         document
